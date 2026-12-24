@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adeyemivictor091-web.github.io/sample-websites/17-seo-setup/sitemap.xml
+Sitemap: https://valueconsultent.github.io/sample-websites/17-seo-setup/sitemap.xml

@@ -61,7 +61,7 @@ table 'Product sales'
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(Web.Contents("https://adeyemivictor091-web.github.io/sample-websites/23-power-bi-dashboard/", [RelativePath = "data/product-sales.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(Web.Contents("https://valueconsultent.github.io/sample-websites/23-power-bi-dashboard/", [RelativePath = "data/product-sales.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Code", type text}, {"Country", type text}, {"Units", Int64.Type}, {"Sold", type number}, {"Cancelled", type number}}, "en-GB")
 				in
