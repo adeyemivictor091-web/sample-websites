@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website care report, Ember and Rice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One round of website maintenance: what was updated, what was fixed and how much faster the page loads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fire:#c7381a;--coal:#191a1b;--soft:#665f5a;--line:#e4dfda;--sand:#ffe3a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--coal);font:17px/1.6 Epilogue,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1}h1{font-size:clamp(42px,5.8vw,88px)}h2{font-size:clamp(32px,3.8vw,54px)}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.note{background:#000;color:#ddd;text-align:center;font-size:13px;padding:7px 16px 5px}
+.hero{background:var(--fire);color:#fff}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(32px,5vw,76px)}.hero .w>div{padding-bottom:clamp(32px,5vw,76px)}.hero p{font-size:20px;margin:22px 0 28px;max-width:36ch}.hero img{border-radius:10px 10px 0 0;box-shadow:0 0 60px #0004}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:4px 26px 0;background:#fff;color:var(--coal);font-weight:700;text-decoration:none;border-radius:3px}.btn:hover{background:var(--sand)}
+.pad{padding-block:clamp(56px,8vw,112px)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:44px}.m h3{font-size:19px;margin-bottom:14px}.b{display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:center;gap:14px;margin-bottom:8px}.b i{display:flex;align-items:center;height:62px;font-style:normal;font-weight:800;font-size:23px;letter-spacing:-.03em;padding:5px 14px 0;white-space:nowrap;width:var(--v);min-width:max-content;background:#d9d2cb}.b.now i{background:var(--fire);color:#fff}
+.log{background:var(--coal);color:#fff}.log .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,5vw,80px);padding:34px 0;border-top:1px solid #ffffff30}.log h2{margin-bottom:36px}.log h3{font-size:23px;letter-spacing:-.02em}.log li{padding:0 0 14px}.log li b{display:block}.log li span{color:#cbc5c0}
+.next{background:var(--sand)}.next ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,4vw,60px);margin-top:28px}.next b{display:block;font-size:20px}
+footer .w{padding-block:28px;font-size:15px;color:var(--soft)}
+@media(max-width:800px){.hero .w,.two,.log .g,.next ul{grid-template-columns:minmax(0,1fr)}.hero .w>div{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="note">Website maintenance sample. The work and the measurements are real, the restaurant is made up. <a href="../">See all samples</a></div>
+<section class="hero"><div class="w"><div><h1>The page now loads in 1.5 seconds, not 5.4</h1><p>One round of care for the Ember &amp; Rice website: fresh details, small repairs and a third of the weight.</p><a class="btn" href="site/">Open the updated site</a></div><img src="img/site.jpg" alt="The Ember and Rice homepage after the update" width="1440" height="900"></div></section>
+<main>
+<section class="w pad"><h2>Faster, with the same pictures</h2><div class="two"><div class="m"><h3>Time until the main picture shows</h3><div class="b"><span>Before</span><i style="--v:100%">5.4 seconds</i></div><div class="b now"><span>After</span><i style="--v:28%">1.5 seconds</i></div></div><div class="m"><h3>Size of the page on a phone</h3><div class="b"><span>Before</span><i style="--v:100%">1,778 KB</i></div><div class="b now"><span>After</span><i style="--v:35%">629 KB</i></div></div></div><p style="margin-top:26px;color:var(--soft)">Measured with Google Lighthouse on its slow-phone setting, 24 December 2026, on our own test computer. Times on a live site vary.</p></section>
+<section class="log pad"><div class="w"><h2>What we did</h2>
+<div class="g"><h3>Updated</h3><ul><li><b>Holiday closing notice</b><span>Shows at the top until 27 December, then removes itself.</span></li><li><b>Suya skewers, $12 to $13</b><span>Changed in one place, so the basket total follows.</span></li><li><b>Catering for 100 people</b><span>New line in the price list, $1,180.</span></li><li><b>Sunday hours</b><span>Now open until 9 pm.</span></li></ul></div>
+<div class="g"><h3>Repaired</h3><ul><li><b>Pale text on orange</b><span>Contrast was 4.49 to 1, just under the 4.5 accessibility guideline. The orange is now slightly deeper.</span></li><li><b>Missing browser icon</b><span>Every visit asked for a file that was not there. Now there is one.</span></li></ul></div>
+<div class="g"><h3>Sped up</h3><ul><li><b>12 photos saved in a lighter format</b><span>Phones also get smaller copies of the three largest ones.</span></li><li><b>First picture loads first</b><span>The browser is told about it before anything else.</span></li><li><b>Fonts no longer hold up the page</b><span>Words appear at once and the font follows.</span></li></ul></div></div></section>
+<section class="next pad"><div class="w"><h2>What we would check every month</h2><ul><li><b>Does everything work?</b>Links, forms, phone numbers and the basket.</li><li><b>Is it still true?</b>Hours, prices, menus and holiday dates.</li><li><b>Is there a safe copy?</b>A dated backup before every change.</li></ul></div></section>
+</main>
+<footer><div class="w">Design sample. Compare with <a href="../ember-and-rice/">the site before this update</a>. Photos from Pexels and Unsplash.</div></footer>
+</body></html>

@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "care": {
+          "type": "detail",
+          "settings": {
+            "heading": "Care",
+            "text": "Dishwasher and microwave safe. Avoid pouring boiling water into a cold pot."
+          }
+        },
+        "post": {
+          "type": "detail",
+          "settings": {
+            "heading": "Delivery and returns",
+            "text": "Sent within two working days. Return it unused within thirty days."
+          }
+        }
+      },
+      "block_order": [
+        "care",
+        "post"
+      ]
+    },
+    "more": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Sits well beside",
+        "collection": "all",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "more"
+  ]
+}

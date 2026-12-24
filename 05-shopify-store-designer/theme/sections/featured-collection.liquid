@@ -1,0 +1,24 @@
+<section class="w pad" id="shop">
+  <div class="sec-head">
+    <h2>{{ section.settings.heading }}</h2>
+    {% if section.settings.collection %}
+      <a href="{{ section.settings.collection.url }}">{{ 'collection.view_all' | t }}</a>
+    {% endif %}
+  </div>
+  <div class="grid">
+    {% for product in section.settings.collection.products limit: section.settings.limit %}
+      {% render 'product-card', product: product %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Fresh from the kiln" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "How many", "min": 4, "max": 12, "step": 4, "default": 8 }
+  ],
+  "presets": [{ "name": "Product grid" }]
+}
+{% endschema %}

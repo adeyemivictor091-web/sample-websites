@@ -1,0 +1,23 @@
+{% if section.settings.notice != blank %}
+  <div class="bar">{{ section.settings.notice }}</div>
+{% endif %}
+<header class="site-header">
+  <div class="w">
+    <a class="logo" href="{{ routes.root_url }}">{{ shop.name }}</a>
+    <nav aria-label="{{ 'general.main_menu' | t }}">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <a class="cart-link" href="{{ routes.cart_url }}">{{ 'cart.title' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "notice", "label": "Notice bar", "default": "Free delivery over $90" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

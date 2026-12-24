@@ -1,0 +1,25 @@
+<section class="hero">
+  {% if section.settings.image %}
+    {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw' }}
+  {% endif %}
+  <div>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+    {% if section.settings.button != blank %}
+      <a class="btn" href="{{ section.settings.link }}">{{ section.settings.button }}</a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Opening picture",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Picture" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pots for every day" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Opening picture" }]
+}
+{% endschema %}
