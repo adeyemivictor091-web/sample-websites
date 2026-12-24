@@ -1,0 +1,16 @@
+{
+  "name": "GiftShop.json",
+  "dataColors": [
+    "#5B4BC4",
+    "#BDB3EC",
+    "#2A1F5C",
+    "#C2410C",
+    "#2F9270",
+    "#2272B4",
+    "#F7C948",
+    "#8C8796"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D1B26",
+  "tableAccent": "#5B4BC4"
+}

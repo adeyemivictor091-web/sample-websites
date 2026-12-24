@@ -1,0 +1,38 @@
+/// One row per day, from the first month with orders to the last.
+table Calendar
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month order'
+
+	column 'Month order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Month order
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Start = Date.StartOfMonth(List.Min(Orders[Date])),
+				    End = Date.EndOfMonth(List.Max(Orders[Date])),
+				    Days = List.Dates(Start, Duration.Days(End - Start) + 1, #duration(1, 0, 0, 0)),
+				    Source = Table.FromList(Days, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}}),
+				    Label = Table.AddColumn(Typed, "Month", each Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-GB"]), type text),
+				    Order = Table.AddColumn(Label, "Month order", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type)
+				in
+				    Order
+

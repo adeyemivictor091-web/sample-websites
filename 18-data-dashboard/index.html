@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netflix catalogue dashboard, by Value Consultant Enterprise</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive dashboard of 8,790 Netflix titles added from 2008 to September 2021. Filter by format, audience, country and year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Netflix catalogue dashboard">
+<meta property="og:description" content="8,790 titles you can filter by format, audience, country and year.">
+<meta property="og:image" content="https://adeyemivictor091-web.github.io/sample-websites/previews/18.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero"><header class="w"><a class="logo" href="../">Value Consultant Enterprise</a><a href="../#talk">Contact</a></header>
+<div class="w g"><h1>International movies fill almost a third of Netflix</h1><p>8,790 titles, from the first added in 2008 to 25 September 2021. Pick a country, an audience or a format and every chart below follows.</p></div></div>
+
+<main class="w">
+<form class="filters" id="filters" aria-label="Filter the dashboard">
+<label>Format<select id="fType"><option value="">All</option><option value="0">Movies</option><option value="1">TV shows</option></select></label>
+<label>Audience<select id="fGroup"><option value="">Everyone</option><option value="0">Kids</option><option value="2">Teen and family</option><option value="1">Mature</option><option value="3">Unrated</option></select></label>
+<label>Country<select id="fCountry"><option value="">All countries</option></select></label>
+<label>Added from<select id="fFrom"></select></label>
+<label>Added to<select id="fTo"></select></label>
+<label>Category size<select id="fMin"><option value="1">Any size</option><option value="10">At least 10</option><option value="30" selected>At least 30</option><option value="100">At least 100</option></select></label>
+<button type="reset">Reset</button>
+</form>
+
+<dl class="kpis" id="kpis" aria-live="polite"></dl>
+
+<div class="two">
+<section class="panel"><div class="ph"><h2 id="rankT">Largest categories</h2><div class="tabs" role="group" aria-label="Rank categories by"><button aria-pressed="true" data-r="titles">Titles</button><button aria-pressed="false" data-r="recent">Newest</button><button aria-pressed="false" data-r="reach">Countries</button><button aria-pressed="false" data-r="score">Score</button></div></div><p class="sub" id="rankS"></p><ol class="bars" id="rank"></ol></section>
+<section class="panel"><div class="ph"><h2 id="yearT">Titles added each year</h2><button class="clear" id="clear" hidden>Show all titles</button></div><p class="sub" id="yearS"></p><div class="years" id="years"></div></section>
+</div>
+
+<section class="panel"><div class="ph"><h2>Who each category is for</h2><ul class="key"><li><i class="k0"></i>Kids</li><li><i class="k2"></i>Teen and family</li><li><i class="k1"></i>Mature</li><li><i class="k3"></i>Unrated</li></ul></div><p class="sub">Share of titles by age rating, for the eight largest categories.</p><ol class="mix" id="mix"></ol></section>
+
+<section class="panel"><div class="ph"><h2>Every category</h2><button class="dl" id="dl">Download as CSV</button></div><p class="sub">Press a heading to sort. A title can sit in more than one category, so shares add up to more than 100%.</p><div class="tw" tabindex="0" role="region" aria-label="Category table"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="read"><h2>What the full catalogue shows</h2><ul>
+<li><b>The core is international</b><p>International Movies has 2,752 titles from 74 countries. Dramas follow with 2,426 titles from 69.</p></li>
+<li><b>Reality TV is new, stand-up is not</b><p>76% of Reality TV was added in 2019 or later. For Stand-Up Comedy it is 38%, against 61% for the whole catalogue.</p></li>
+<li><b>Family movies are not all for kids</b><p>Kids' TV is 91% kids-rated. Children &amp; Family Movies is 52%, and most of the rest is rated for older children and teens.</p></li>
+</ul></section>
+
+<section class="notes"><h2>How to read the numbers</h2><dl>
+<div><dt>Newest</dt><dd>The share of a category added in the last three years of the range you pick.</dd></div>
+<div><dt>Countries</dt><dd>How many countries the titles come from, using the first country listed. The 287 titles with no country listed are left out of this count.</dd></div>
+<div><dt>Score</dt><dd>Half size, a quarter countries, a quarter newest, each scaled from the lowest to the highest category on screen. The weights are our choice.</dd></div>
+<div><dt>What is missing</dt><dd>The data has no viewing figures, revenue or cost, so nothing here says what people watched. 2021 stops on 25 September.</dd></div>
+</dl></section>
+</main>
+<div class="tip" id="tip" role="status" hidden></div>
+<section class="talk"><div class="w"><h2>Have a spreadsheet that needs this?</h2><a class="btn" href="../#talk">Tell us about your data</a></div></section>
+<footer><div class="w">Our own analysis project, not client work. Not affiliated with, endorsed by or made for Netflix. Netflix is a trademark of Netflix, Inc.</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

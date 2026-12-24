@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A form that fills in Google Sheets, by Value Consultant Enterprise</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a daily takings form for a bakery. Press Save and watch the row land in the sheet, even with the internet off.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A form that fills in Google Sheets">
+<meta property="og:description" content="Press Save and watch the row land in the sheet, even with the internet off.">
+<meta property="og:image" content="https://adeyemivictor091-web.github.io/sample-websites/previews/22.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../data-shared/report.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero"><header class="w"><a class="logo" href="../">Value Consultant Enterprise</a><a href="../#talk">Contact</a></header>
+<div class="w in"><h1>Fill in the form, find it in the sheet</h1><p>A closing-time form for Larch Lane, a made-up bakery with two shops. Save an entry and watch its row arrive.</p></div></div>
+<main>
+<div class="w desk">
+<form id="form" novalidate>
+<h2>Today's takings</h2>
+<div class="f"><label for="date">Date</label><input type="date" id="date" required><p class="er" id="date-e"></p></div>
+<fieldset class="f"><legend>Shop</legend><div class="seg"><label><input type="radio" name="branch" value="Station Road" checked><span>Station Road</span></label><label><input type="radio" name="branch" value="Market Square"><span>Market Square</span></label></div></fieldset>
+<div class="three">
+<div class="f"><label for="cash">Cash</label><div class="m"><input id="cash" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div class="f"><label for="card">Card</label><div class="m"><input id="card" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div class="f"><label for="online">Online</label><div class="m"><input id="online" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+</div><p class="er" id="money-e"></p>
+<div class="two2"><div class="f"><label for="name">Your name</label><input id="name" autocomplete="off" maxlength="60"><p class="er" id="name-e"></p></div>
+<div class="f"><label for="pin">Staff PIN, 2468 here</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="8"><p class="er" id="pin-e"></p></div></div>
+<p class="sum">Total <b id="total">$0.00</b></p>
+<button class="btn" type="submit">Save to the sheet</button>
+<p class="say" id="say" role="status"></p>
+</form>
+<section class="book" aria-label="The sheet">
+<div class="bar"><h2>Takings</h2><label class="sw"><input type="checkbox" id="net" checked role="switch"><span class="tr"></span><span id="netT">Internet on</span></label></div>
+<div class="tw" tabindex="0" role="region" aria-label="Sheet rows"><table><thead><tr><th></th><th>Date</th><th>Shop</th><th>Cash</th><th>Card</th><th>Online</th><th>Total</th><th>Entered by</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+<p class="wait" id="wait" hidden></p>
+<p class="soft demo">This is a picture of a sheet, kept in your browser. Nothing you type is sent anywhere. <button type="button" id="clear">Start again</button></p>
+</section>
+</div>
+<div class="w"><section><h2>What it saves you from</h2><ol class="do three3"><li><h3>Lost entries</h3><p>Turn the internet off and save. The entry waits on the phone and goes up when the connection is back.</p></li><li><h3>The same day twice</h3><p>Try saving a shop and date that are already there. The form says so and leaves the sheet alone.</p></li><li><h3>Strangers adding rows</h3><p>The sheet's script asks for a staff PIN and checks every amount before it writes anything.</p></li></ol><p>The <a href="google-apps-script/Code.gs">Google Apps Script</a> that connects this form to a real sheet is included.</p></section></div>
+</main>
+<section class="talk"><div class="w"><h2>Still copying notes into a spreadsheet?</h2><a class="btn" href="../#talk">Tell us what you record</a></div></section>
+<footer><div class="w">A new sample. The bakery, its staff and its takings are made up.</div></footer>
+<script src="app.js"></script>
+</body></html>

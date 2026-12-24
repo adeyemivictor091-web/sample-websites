@@ -22,6 +22,21 @@ One working example for each of 17 roles. See them all at **https://adeyemivicto
 | 16 | Website copywriter | [`16-website-copywriter`](16-website-copywriter/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/16-website-copywriter/) |
 | 17 | Basic SEO setup | [`17-seo-setup`](17-seo-setup/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/17-seo-setup/) |
 
+## Data services
+
+| Piece | Folder | Live page |
+|---|---|---|
+| Web dashboard: 8,790 Netflix titles | [`18-data-dashboard`](18-data-dashboard/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/18-data-dashboard/) |
+| Power BI report: online shop sales | [`23-power-bi-dashboard`](23-power-bi-dashboard/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/23-power-bi-dashboard/) |
+| Excel analysis with a written report: online shop sales | [`21-sales-report`](21-sales-report/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/21-sales-report/) |
+| Form that fills a Google Sheet | [`22-google-sheets-form`](22-google-sheets-form/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/22-google-sheets-form/) |
+| Written report: Netflix catalogue | [`20-netflix-report`](20-netflix-report/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/20-netflix-report/) |
+| Machine learning projects from an internship | [`19-internship-projects`](19-internship-projects/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/19-internship-projects/) |
+
+The Netflix dashboard and report are our own analysis and are not affiliated with Netflix. The internship projects were done during a data analysis internship with Codveda Technologies. The sales report and the Power BI report use [Online Retail](https://doi.org/10.24432/C5BW33) by Daqing Chen, UCI Machine Learning Repository, CC BY 4.0, cleaned and summarised. The bakery in the form is made up.
+
+## About the samples
+
 The businesses are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
 
 ## Changing the name or contact details
