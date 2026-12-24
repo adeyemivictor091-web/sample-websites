@@ -1,0 +1,24 @@
+relationship orders-calendar
+	fromColumn: Orders.Date
+	toColumn: Calendar.Date
+
+relationship orders-countries
+	fromColumn: Orders.Country
+	toColumn: Countries.Country
+
+relationship orders-customers
+	fromColumn: Orders.Customer
+	toColumn: Customers.Customer
+
+relationship products-calendar
+	fromColumn: 'Product sales'.Month
+	toColumn: Calendar.Date
+
+relationship products-countries
+	fromColumn: 'Product sales'.Country
+	toColumn: Countries.Country
+
+relationship products-products
+	fromColumn: 'Product sales'.Code
+	toColumn: Products.Code
+

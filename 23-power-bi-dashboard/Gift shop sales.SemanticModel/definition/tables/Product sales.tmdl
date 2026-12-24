@@ -1,0 +1,69 @@
+/// One row per month, product and country.
+table 'Product sales'
+
+	/// Value ordered, before cancellations.
+	measure 'Product sold' = SUM ( 'Product sales'[Sold] )
+		formatString: "£"#,##0
+
+	/// Value cancelled.
+	measure 'Product cancelled' = SUM ( 'Product sales'[Cancelled] )
+		formatString: "£"#,##0
+
+	/// Value ordered less value cancelled.
+	measure 'Product net sales' = [Product sold] + [Product cancelled]
+		formatString: "£"#,##0
+
+	/// How much of the product was cancelled.
+	measure 'Product cancelled share' = DIVIDE ( - [Product cancelled], [Product sold] )
+		formatString: 0%
+
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Country
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Units
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Units
+
+	column Sold
+		dataType: double
+		isHidden
+		formatString: "£"#,##0
+		summarizeBy: none
+		sourceColumn: Sold
+
+	column Cancelled
+		dataType: double
+		isHidden
+		formatString: "£"#,##0
+		summarizeBy: none
+		sourceColumn: Cancelled
+
+	partition 'Product sales' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://adeyemivictor091-web.github.io/sample-websites/23-power-bi-dashboard/", [RelativePath = "data/product-sales.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Code", type text}, {"Country", type text}, {"Units", Int64.Type}, {"Sold", type number}, {"Cancelled", type number}}, "en-GB")
+				in
+				    Typed
+

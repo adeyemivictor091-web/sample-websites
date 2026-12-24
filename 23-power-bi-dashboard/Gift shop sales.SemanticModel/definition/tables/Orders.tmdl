@@ -1,0 +1,100 @@
+/// One row per invoice. Cancelled invoices are negative.
+table Orders
+
+	/// Value of orders placed, before cancellations.
+	measure 'Sold value' = SUM ( Orders[Sold] )
+		formatString: "£"#,##0
+
+	/// Value of cancelled orders. Always zero or negative.
+	measure 'Cancelled value' = SUM ( Orders[Cancelled] )
+		formatString: "£"#,##0
+
+	/// What customers actually paid for.
+	measure 'Net sales' = [Sold value] + [Cancelled value]
+		formatString: "£"#,##0
+
+	/// Cancelled value as a share of orders placed.
+	measure 'Cancelled share' = DIVIDE ( - [Cancelled value], [Sold value] )
+		formatString: 0.0%
+
+	/// Orders placed, not counting cancellations.
+	measure 'Order count' = CALCULATE ( COUNTROWS ( Orders ), KEEPFILTERS ( Orders[Sold] > 0 ) )
+		formatString: #,##0
+
+	/// Customers with a number who placed an order.
+	measure 'Customer count' = CALCULATE ( DISTINCTCOUNTNOBLANK ( Orders[Customer] ), KEEPFILTERS ( Orders[Sold] > 0 ) )
+		formatString: #,##0
+
+	/// Net sales for each order placed.
+	measure 'Average order' = DIVIDE ( [Net sales], [Order count] )
+		formatString: "£"#,##0
+
+	/// Net sales in the month before the one shown.
+	measure 'Net sales last month' = CALCULATE ( [Net sales], PREVIOUSMONTH ( 'Calendar'[Date] ) )
+		formatString: "£"#,##0
+
+	/// December 2011 covers nine days only.
+	measure 'Change on last month' =
+			VAR Before = [Net sales last month]
+			RETURN
+			    IF ( NOT ISBLANK ( Before ), DIVIDE ( [Net sales] - Before, Before ) )
+		formatString: +0%;-0%;0%
+
+	/// Share of the sales that carry a customer number.
+	measure 'Share of customer sales' =
+			DIVIDE (
+			    [Net sales],
+			    CALCULATE ( [Net sales], ALL ( Customers ), NOT ISBLANK ( Customers[Order group] ) )
+			)
+		formatString: 0%
+
+	column Invoice
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Customer
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column Country
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Sold
+		dataType: double
+		isHidden
+		formatString: "£"#,##0
+		summarizeBy: none
+		sourceColumn: Sold
+
+	column Cancelled
+		dataType: double
+		isHidden
+		formatString: "£"#,##0
+		summarizeBy: none
+		sourceColumn: Cancelled
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://adeyemivictor091-web.github.io/sample-websites/23-power-bi-dashboard/", [RelativePath = "data/orders.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Invoice", type text}, {"Date", type date}, {"Customer", Int64.Type}, {"Country", type text}, {"Sold", type number}, {"Cancelled", type number}}, "en-GB")
+				in
+				    Typed
+

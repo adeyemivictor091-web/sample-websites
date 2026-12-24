@@ -1,0 +1,19 @@
+/// Where the order was sent from.
+table Countries
+
+	column Country
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://adeyemivictor091-web.github.io/sample-websites/23-power-bi-dashboard/", [RelativePath = "data/countries.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Country", type text}}, "en-GB")
+				in
+				    Typed
+
