@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="w">
+    <div>
+      <span class="logo">{{ shop.name }}</span>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    <div>
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+    <div>
+      {% if section.settings.email != blank %}
+        <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+      {% endif %}
+    </div>
+    <small>{{ section.settings.small }}</small>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "small", "label": "Small print" }
+  ]
+}
+{% endschema %}

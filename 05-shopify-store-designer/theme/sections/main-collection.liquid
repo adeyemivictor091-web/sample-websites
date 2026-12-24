@@ -1,0 +1,21 @@
+<div class="w pad">
+  <div class="sec-head">
+    <h1>{{ collection.title }}</h1>
+    {{ collection.description }}
+  </div>
+  {% paginate collection.products by 12 %}
+    <div class="grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p>{{ 'collection.empty' | t }}</p>
+      {% endfor %}
+    </div>
+    {% if paginate.pages > 1 %}
+      <nav class="pages">{{ paginate | default_pagination }}</nav>
+    {% endif %}
+  {% endpaginate %}
+</div>
+{% schema %}
+{ "name": "Collection" }
+{% endschema %}

@@ -1,0 +1,17 @@
+<div class="w pad">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form class="find" action="{{ routes.search_url }}" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'search.title' | t }}">
+    <button class="btn">{{ 'search.title' | t }}</button>
+  </form>
+  <div class="grid">
+    {% for item in search.results %}
+      {% if item.object_type == 'product' %}
+        {% render 'product-card', product: item %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

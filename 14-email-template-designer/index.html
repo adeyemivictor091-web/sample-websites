@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Posy Lane, email template designs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Three email templates for a florist: a welcome, an order confirmation and a seasonal offer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--leaf:#1f4a33;--pink:#f3b8c8;--ink:#26201f;--soft:#6a5a5d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:var(--pink);color:var(--ink);font:18px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1}h1{font-size:clamp(46px,6.6vw,104px)}h2{font-size:clamp(32px,3.4vw,50px)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.note{background:var(--ink);color:#f0dfe3;text-align:center;font-size:13px;padding:7px 16px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;padding-block:clamp(32px,5vw,72px) clamp(28px,4vw,52px)}.hd h1{max-width:11ch}.hd p{max-width:38ch;font-size:20px}
+.view{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(22px,4vw,64px);padding-bottom:clamp(48px,7vw,100px);align-items:start}
+.pick{display:grid;gap:8px}.pick button{text-align:left;border:0;background:none;padding:18px 20px;border-radius:12px}.pick button b{display:block;font-size:21px;line-height:1.3}.pick button[aria-pressed=true]{background:var(--leaf);color:#fff}.pick button:not([aria-pressed=true]):hover{background:#ffffff66}
+.sz{display:flex;gap:8px;margin-top:20px;padding-inline:20px;flex-wrap:wrap}.sz button{min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:600}.sz [aria-pressed=true]{background:var(--ink);color:#fff}
+.box{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px #4a1a2a33;width:100%;max-width:760px;justify-self:center;transition:max-width .3s}.box.sm{max-width:392px}.box dl{padding:18px 24px;border-bottom:1px solid #eddde1;font-size:16px}.box dl div{display:flex;gap:10px}.box dt{color:var(--soft)}.box dd{font-weight:600}iframe{display:block;width:100%;border:0;height:900px}
+.facts{background:var(--leaf);color:#fff}.facts .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(22px,4vw,64px);padding-block:clamp(48px,7vw,96px)}.facts h2{grid-column:1/-1;margin-bottom:10px}.facts b{font-size:21px;display:block}.facts p{color:#d7e5dc;margin-top:4px}
+footer{background:#fff}footer .w{padding-block:28px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.view,.facts .w{grid-template-columns:minmax(0,1fr)}.pick button{padding:14px 18px}.sz{display:none}}
+</style>
+</head>
+<body>
+<div class="note">Email template sample. Posy Lane is a made-up florist. <a href="../">See all samples</a></div>
+<div class="w hd"><h1>Emails worth opening twice</h1><p>Three templates a florist would send every week. Pick one, then switch between computer and phone.</p></div>
+<main class="w view"><div><div class="pick" role="group" aria-label="Choose an email"><button aria-pressed="true" data-e="spring-offer"><b>Seasonal offer</b>Four products and one clear button</button><button aria-pressed="false" data-e="order"><b>Order confirmation</b>Answers when, where and how much</button><button aria-pressed="false" data-e="welcome"><b>Welcome</b>A first discount and something useful</button></div><div class="sz" role="group" aria-label="Screen size"><button aria-pressed="true" data-s="">Computer</button><button aria-pressed="false" data-s="sm">Phone</button></div></div>
+<div class="box" id="box"><dl><div><dt>From</dt><dd>Posy Lane</dd></div><div><dt>Subject</dt><dd id="sub"></dd></div></dl><iframe id="f" src="emails/spring-offer.html" title="Email preview"></iframe></div></main>
+<section class="facts"><div class="w"><h2>Built the way inboxes need</h2><div><b>Tables and inline styles</b><p>Outlook and Gmail ignore much of modern web code, so these do not rely on it.</p></div><div><b>Readable with pictures off</b><p>Every offer, price and button is real text, never part of an image.</p></div><div><b>Yours to edit</b><p>Plain HTML that can be pasted into Mailchimp, Klaviyo or a similar tool.</p></div></div></section>
+<footer><div class="w">Design sample. The shop, order and prices are made up. Photos from Unsplash.</div></footer>
+<script>
+{
+const S={'spring-offer':'Tulips are in, for about three weeks',order:'Your flowers are booked for Friday',welcome:'Hello. Have some flowers.'},$=i=>document.getElementById(i),f=$('f');
+const fit=()=>{try{const b=f.contentDocument.body;f.style.height='0';f.style.height=b.scrollHeight+'px'}catch{f.style.height='1200px'}};
+const set=(k,b)=>document.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{set('e',b);f.src=`emails/${b.dataset.e}.html`;$('sub').textContent=S[b.dataset.e]});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{set('s',b);$('box').className='box '+b.dataset.s;setTimeout(fit,350)});
+f.onload=fit;addEventListener('resize',fit);$('sub').textContent=S['spring-offer'];if(f.contentDocument?.readyState==='complete')fit();
+}
+</script>
+</body></html>

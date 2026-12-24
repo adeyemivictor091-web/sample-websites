@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sheet-pan focaccia, an interactive recipe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A recipe page that rescales, converts units, runs its own timers and has a hands-free cook mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1c10;--crust:#b8621b;--oil:#f3c63f;--tom:#c5331d;--herb:#3d5a2a;--soft:#6d5b4b;--line:#e3d8cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95}h1{font-size:clamp(56px,9.6vw,148px)}h2{font-size:clamp(34px,4.2vw,58px)}h3{font-size:23px;line-height:1.25;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.note{background:var(--ink);color:#eadfd3;text-align:center;font-size:13px;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:99px;background:var(--tom);color:#fff;font-weight:700}.btn:hover{background:#a32613}
+.hero{background:var(--oil);overflow:hidden}.hero .w{position:relative;padding-top:clamp(30px,4vw,60px)}
+.hero h1{position:relative;z-index:1}.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 50px;margin:26px 0 30px}.hero p{font-size:21px;max-width:38ch;line-height:1.45}
+.hero dl{display:flex;gap:34px}.hero dt{font-size:15px}.hero dd{font-weight:800;font-size:25px;letter-spacing:-.03em}
+.hero img{height:clamp(300px,42vw,600px);border-radius:14px 14px 0 0;object-position:50% 60%}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(30px,6vw,100px);padding-block:clamp(56px,8vw,112px);align-items:start}
+.ing{position:sticky;top:20px}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);border-radius:99px;padding:3px;margin-top:10px}.seg label{position:relative}.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:grid;place-items:center;height:42px;border-radius:99px;font-weight:700;font-size:16px}.seg input:checked+span{background:var(--ink);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--tom);outline-offset:2px}
+legend{font-weight:700;font-size:16px;padding:0}fieldset{margin-top:22px}
+#ing{margin-top:24px}#ing label{display:grid;grid-template-columns:26px 7.6em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;align-items:baseline}#ing b{font-variant-numeric:tabular-nums}#ing input{width:20px;height:20px;accent-color:var(--herb);margin:0;transform:translateY(3px)}#ing input:checked~*{text-decoration:line-through;color:#8b7c6e}#tin{margin-top:14px;color:var(--soft);font-size:16px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+#steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);padding:30px 0;border-top:1px solid var(--line);align-items:center}#steps{margin-top:30px}#steps img{height:clamp(200px,20vw,280px);border-radius:10px}#steps p{margin:10px 0 0}#steps li.txt{grid-template-columns:1fr}
+.t{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:16px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:700;font-variant-numeric:tabular-nums}.t:hover{background:#faf0cf}.t.go{background:var(--herb);color:#fff;border-color:var(--herb)}.t.done{background:var(--tom);color:#fff;border-color:var(--tom)}
+.tips{background:var(--herb);color:#fff}.tips .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,96px);padding-block:clamp(56px,8vw,112px)}.tips img{height:clamp(280px,36vw,500px);border-radius:10px}.tips dt{font-weight:700;font-size:20px}.tips dl div{padding:18px 0;border-top:1px solid #ffffff3d}.tips h2{margin-bottom:26px}
+footer .w{padding-block:34px;font-size:15px;color:var(--soft)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink);color:#fff}
+.cook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);height:100%}.cook img{height:100%}.cook>div{display:flex;flex-direction:column;padding:clamp(20px,4vw,60px);overflow:auto}.cook h2{font-size:clamp(34px,4.6vw,68px);margin-top:auto;padding-top:30px}.cook p{font-size:clamp(20px,2vw,27px);line-height:1.45;margin-top:20px}.cook .t{border-color:#fff;align-self:start;font-size:20px;min-height:58px}.cook .t:hover{color:var(--ink)}.cook .t.go:hover,.cook .t.done:hover{color:#fff;background:var(--herb)}
+.cb{display:flex;justify-content:space-between;align-items:center;gap:12px}.cook .nav{margin-top:auto;padding-top:34px;display:flex;gap:12px}.nav button{flex:1;min-height:64px;border-radius:99px;border:1.5px solid #fff;background:none;font-weight:700}.nav button:last-child{background:var(--oil);color:var(--ink);border-color:var(--oil)}.nav button:disabled{opacity:.35}#x{width:48px;height:48px;border:0;background:none;font-size:32px;line-height:1}#bar{height:6px;background:#ffffff2e;border-radius:9px;overflow:hidden;margin-top:14px;flex:none}#bar i{display:block;height:100%;background:var(--oil);transition:width .25s}
+@media(max-width:860px){.cols,.tips .w{grid-template-columns:1fr}.ing{position:static}.cook{grid-template-columns:1fr;grid-template-rows:30dvh minmax(0,1fr)}.cook h2{margin-top:0;padding-top:22px}}
+@media(max-width:560px){#steps li{grid-template-columns:1fr}.hero dl{gap:24px}.hero dd{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="note">Front-end sample: an interactive recipe page. <a href="../">See all samples</a></div>
+<section class="hero"><div class="w"><h1>Sheet-pan focaccia</h1><div class="sub"><p>Crisp underneath, soft in the middle, and almost no kneading. The page does the maths and watches the clock.</p><dl><div><dt>Hands on</dt><dd>25 min</dd></div><div><dt>Start to finish</dt><dd>3 hours</dd></div></dl></div><img src="img/hero.jpg" alt="A golden slab of focaccia with olives, one corner torn open" width="1600" height="1067"></div></section>
+<main class="w cols">
+<section class="ing"><h2>Ingredients</h2>
+<fieldset><legend>How many pieces?</legend><div class="seg" id="size"><label><input type="radio" name="s" value="4"><span>4</span></label><label><input type="radio" name="s" value="8" checked><span>8</span></label><label><input type="radio" name="s" value="12"><span>12</span></label><label><input type="radio" name="s" value="16"><span>16</span></label></div></fieldset>
+<fieldset><legend>Measure in</legend><div class="seg" id="unit"><label><input type="radio" name="u" value="g" checked><span>Grams</span></label><label><input type="radio" name="u" value="c"><span>Cups and spoons</span></label></div></fieldset>
+<ul id="ing"></ul><p id="tin" aria-live="polite"></p></section>
+<section><div class="head"><h2>Method</h2><button class="btn" id="start">Start cook mode</button></div><ol id="steps"></ol></section>
+</main>
+<section class="tips"><div class="w"><img src="img/stack.jpg" alt="Three pieces of focaccia stacked on a brown plate" width="1400" height="787" loading="lazy"><div><h2>If it goes wrong</h2><dl><div><dt>The dough is very sticky</dt><dd>It should be. Wet your hands rather than adding flour.</dd></div><div><dt>It has not doubled</dt><dd>Your kitchen is cool. Give it another half hour before you move on.</dd></div><div><dt>The base is pale</dt><dd>Put the tin straight on the oven floor for the last three minutes.</dd></div></dl></div></div></section>
+<footer><div class="w">Front-end design sample. Photos from Pexels and Unsplash.</div></footer>
+<dialog id="cook" aria-label="Cook mode"><div class="cook"><img id="cimg" src="img/ball.jpg" alt="" width="900" height="1359" loading="lazy"><div><div class="cb"><span id="cn"></span><button id="x" aria-label="Close cook mode">×</button></div><div id="bar"><i></i></div><h2 id="ch" tabindex="-1"></h2><p id="cp"></p><span id="ct"></span><div class="nav"><button id="prev">Back</button><button id="next">Next step</button></div></div></div></dialog>
+<div id="live" aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Amounts are for 8 pieces. cup = grams in one cup, tsp = grams in one teaspoon.
+const ING=[['Strong white flour',500,{cup:125}],['Lukewarm water',400,{cup:237}],['Fine salt',10,{tsp:5.7}],['Fast-action yeast',7,{tsp:3.1}],['Olive oil',56,{tsp:4.5}],['Cherry tomatoes',12,'count'],['Rosemary sprigs',3,'count'],['Pitted olives',60,{cup:135}]];
+const TIN={4:'Use a 20 cm (8 inch) square tin.',8:'Use a 33 x 23 cm (13 x 9 inch) tin.',12:'Use a 38 x 25 cm (15 x 10 inch) tin.',16:'Use a 46 x 33 cm (18 x 13 inch) sheet pan.'};
+const STEPS=[
+['Mix','Stir the flour, water, salt and yeast in a big bowl until no dry flour is left. It will look rough and wet.',0,'ball'],
+['Fold, then let it rise','With wet hands, pull each side of the dough up and over itself. Cover and leave until doubled.',90,'knead'],
+['Into the tin','Pour half the oil into the tin. Tip in the dough, turn it over to coat, and cover again.',45,'ball'],
+['Dimple','Oil your fingers and press right down to the bottom of the tin, all over.',0,'dimple'],
+['Top it','Push in the tomatoes, olives and rosemary. Pour over the rest of the oil and add a pinch of salt.',0,'topped'],
+['Bake','Bake at 220 C (425 F, or 200 C fan) until deep gold.',25,'hero'],
+['Rest, then slice','Lift it onto a rack so the base stays crisp. Give it ten minutes before you cut.',10,'slice']];
+const timers={};let at=0,lock=null;
+const val=n=>document.querySelector(`[name=${n}]:checked`).value;
+const frac=x=>{const q=Math.round(x*4)/4,w=Math.floor(q),f={0:'',.25:'¼',.5:'½',.75:'¾'}[q-w];return (w||'')+f||'¼'};
+function amount(g,how,k){
+  g*=k;if(how==='count')return String(Math.ceil(g));if(val('u')==='g')return Math.round(g)+' g';
+  if(how.cup)return frac(g/how.cup)+(g/how.cup>1.12?' cups':' cup');
+  const t=g/how.tsp;return t>=12?frac(t/48)+' cup':t>=3?frac(t/3)+' tbsp':frac(t)+' tsp';
+}
+function ingredients(){
+  const k=val('s')/8,on=[...$('ing').querySelectorAll('input')].map(i=>i.checked);
+  $('ing').innerHTML=ING.map(([n,g,h],i)=>`<li><label><input type="checkbox" ${on[i]?'checked':''}><b>${amount(g,h,k)}</b><span>${n}</span></label></li>`).join('');
+  $('tin').textContent=TIN[val('s')];
+}
+const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const label=i=>{const t=timers[i];return !t?`Start ${STEPS[i][2]} minute timer`:t.left<=0?'Time is up. Reset':t.end?`${clock(t.left)}, pause`:`${clock(t.left)}, resume`};
+const btn=i=>STEPS[i][2]?`<button class="t" data-t="${i}"></button>`:'';
+function paint(){document.querySelectorAll('[data-t]').forEach(b=>{const t=timers[b.dataset.t];b.textContent=label(+b.dataset.t);b.className='t'+(t?t.left<=0?' done':t.end?' go':'':'')})}
+function press(i){
+  const t=timers[i],now=Date.now();
+  if(!t)timers[i]={left:STEPS[i][2]*60,end:now+STEPS[i][2]*6e4};
+  else if(t.left<=0)delete timers[i];
+  else if(t.end)t.end=0;else t.end=now+t.left*1e3;
+  paint();
+}
+setInterval(()=>{let ch=false;for(const i in timers){const t=timers[i];if(!t.end)continue;t.left=Math.max(0,Math.ceil((t.end-Date.now())/1e3));ch=true;if(!t.left){t.end=0;$('live').textContent=`${STEPS[i][0]}: time is up.`;navigator.vibrate?.([200,100,200])}}if(ch)paint()},250);
+$('steps').innerHTML=STEPS.map(([h,p,m,im],i)=>{const pic=!(i===2||i===5);return `<li class="${pic?'':'txt'}">${pic?`<img src="img/${im}.jpg" alt="" loading="lazy">`:''}<div><h3>${h}</h3><p>${p}</p>${btn(i)}</div></li>`}).join('');
+function cook(){
+  const [h,p,,im]=STEPS[at];$('cn').textContent=`Step ${at+1} of ${STEPS.length}`;$('bar').firstElementChild.style.width=(at+1)/STEPS.length*100+'%';$('ch').textContent=h;$('cp').textContent=p;$('cimg').src=`img/${im}.jpg`;$('ct').innerHTML=btn(at);$('prev').disabled=!at;$('next').textContent=at===STEPS.length-1?'Finish':'Next step';paint();
+}
+const go=d=>{if(at+d>=STEPS.length)return $('cook').close();at=Math.max(0,at+d);cook();$('ch').focus()};
+$('start').onclick=async()=>{at=0;cook();$('cook').showModal();$('ch').focus();try{lock=await navigator.wakeLock?.request('screen')}catch{}};
+$('cook').onclose=()=>{lock?.release?.();lock=null;$('start').focus()};
+$('cook').onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+$('x').onclick=()=>$('cook').close();$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)press(+b.dataset.t)});
+document.querySelectorAll('.seg input').forEach(i=>i.addEventListener('change',ingredients));
+ingredients();paint();
+}
+</script>
+</body></html>

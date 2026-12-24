@@ -1,0 +1,29 @@
+{
+  "general": {
+    "main_menu": "Main menu"
+  },
+  "product": {
+    "add": "Add to basket",
+    "sold_out": "Sold out",
+    "quantity": "Quantity"
+  },
+  "collection": {
+    "view_all": "See everything",
+    "empty": "Nothing here yet."
+  },
+  "cart": {
+    "title": "Basket",
+    "empty": "Your basket is empty.",
+    "shop": "Back to the shop",
+    "total": "Total",
+    "update": "Update",
+    "checkout": "Check out"
+  },
+  "search": {
+    "title": "Search"
+  },
+  "not_found": {
+    "title": "That page has gone",
+    "text": "It may have sold out or moved."
+  }
+}

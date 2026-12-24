@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Larkfield Homes, houses for sale</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Search homes by price, bedrooms and style, save your favourites and see the monthly cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--brick:#a92f26;--ink:#1d1b1a;--soft:#6a6461;--line:#ddd7d3;--sky:#d8ebf8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.02}h1{font-size:clamp(42px,5.4vw,78px)}h2{font-size:clamp(30px,3.4vw,46px)}
+:focus-visible{outline:3px solid #1f6fa8;outline-offset:3px}
+.note{background:var(--ink);color:#e5dfdc;text-align:center;font-size:13px;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--brick);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#8a221a}
+.hero{background:var(--sky);position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:24px;padding-block:20px}.logo{font-size:24px;font-weight:700;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+#saved{border:1.5px solid var(--ink);background:none;border-radius:8px;min-height:46px;padding:0 18px;font-weight:600}#saved[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:40px}.hero h1{padding-block:clamp(30px,5vw,72px) 20px}.hero p{font-size:20px;max-width:34ch;padding-bottom:clamp(110px,11vw,160px)}
+.hero img{height:clamp(300px,38vw,540px);object-position:60% 60%;border-radius:10px 10px 0 0}
+#filters{position:relative;z-index:2;margin-top:-76px;background:#fff;border-radius:12px;box-shadow:0 14px 44px #3a201c33;padding:20px 24px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr 1fr;gap:14px 20px}
+label{font-size:14px;font-weight:600;color:var(--soft)}input:not([type=range]),select{display:block;width:100%;height:48px;margin-top:5px;border:1px solid #b9b1ac;border-radius:8px;background:#fff;padding:0 13px;font-size:16px;color:var(--ink)}
+input[type=range]{display:block;width:100%;height:30px;accent-color:var(--brick);margin-top:2px}label output{display:block;font-size:16px;color:var(--ink);margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(40px,5vw,64px) 26px}
+#reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-weight:600}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}#list li{position:relative}
+.home{display:block;width:100%;text-align:left;border:0;background:none;padding:0;position:relative}.home img{aspect-ratio:4/3;border-radius:10px}.home:hover .nm{text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding-top:14px}.row b{font-size:25px;letter-spacing:-.03em;font-weight:600}.row span,.ft{color:var(--soft)}.nm{font-weight:600;font-size:18px}.nm,.ft{display:block}
+.new{position:absolute;left:12px;top:12px;background:#fff;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:600}
+.save{position:absolute;z-index:1;right:10px;top:10px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}.save path{fill:none;stroke:var(--ink);stroke-width:2}.save[aria-pressed=true] path{fill:var(--brick);stroke:var(--brick)}
+#none{padding:50px 0;font-size:20px}
+.sell{background:var(--brick);color:#fff;margin-top:clamp(64px,9vw,120px)}.sell .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:26px 60px;padding-block:clamp(48px,7vw,96px)}.sell p{font-size:19px;max-width:44ch;margin-top:14px}.sell .btn{background:#fff;color:var(--brick)}
+footer .w{padding-block:34px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
+dialog{border:0;padding:0;width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:14px;color:var(--ink)}dialog::backdrop{background:#1d1b1acc}
+#close{position:absolute;z-index:2;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:26px;line-height:1}
+.d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.d>img{height:100%;min-height:300px}.d>div{padding:clamp(24px,3.4vw,44px)}
+#dprice{font-size:32px;font-weight:600;letter-spacing:-.03em;color:var(--brick);margin:8px 0 14px}#dfacts{display:flex;gap:26px;margin:22px 0}#dfacts dd{font-size:24px;font-weight:600}#dfacts dt{font-size:14px;color:var(--soft)}#dfacts div{display:flex;flex-direction:column}
+#dhas li{padding:8px 0;border-top:1px solid var(--line)}.pay{background:var(--sky);border-radius:10px;padding:18px 20px;margin:22px 0}.pay strong{font-size:28px;letter-spacing:-.03em}.pay label{display:block;margin-top:10px;color:var(--ink)}.pay small{font-size:14px}
+[role=status]:not(:empty){margin-top:12px;font-weight:600}
+@media(max-width:1000px){#filters{grid-template-columns:1fr 1fr}#filters label:first-child{grid-column:1/-1}#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .g{grid-template-columns:1fr;gap:0}.hero p{padding-bottom:26px}.hero img{height:300px}#filters{margin:-56px 12px 0;padding:16px}#list{grid-template-columns:1fr;gap:36px}.d{grid-template-columns:1fr}.d>img{height:240px;min-height:0}}
+</style>
+</head>
+<body>
+<div class="note">Web development sample. Larkfield Homes is made up. <a href="../">See all samples</a></div>
+<div class="hero"><header class="w"><a class="logo" href="./">Larkfield Homes</a><button id="saved" aria-pressed="false"><span id="savedcount">Saved homes</span></button></header>
+<div class="w g"><div><h1>Find the one with the right porch</h1><p>Search every home we have for sale. Save the good ones and check what they cost each month.</p></div><img src="img/h8.jpg" alt="A red townhouse with a white porch on a sunny street" width="1600" height="1067"></div></div>
+<main class="w">
+<form id="filters"><label>Search<input id="q" type="search" placeholder="Pool, porch, Millbrook"></label><label>Style<select id="type"><option value="">Any style<option>House<option>Modern<option>Cottage</select></label><label>Bedrooms<select id="beds" data-d="0"><option value="0">Any<option value="3">3 or more<option value="4">4 or more<option value="5">5 or more</select></label><label>Price<output id="maxout"></output><input id="max" data-d="1200000" type="range" min="400000" max="1200000" step="25000" value="1200000"></label><label>Sort by<select id="sort" data-d="new"><option value="new">Newest<option value="low">Lowest price<option value="high">Highest price<option value="big">Largest</select></label></form>
+<div class="top"><h2 id="count" aria-live="polite"></h2><button id="reset">Clear search</button></div>
+<ul id="list"></ul><p id="none" hidden>No homes match. Try a higher price or fewer bedrooms.</p>
+</main>
+<section class="sell"><div class="w"><div><h2>Thinking of selling?</h2><p>We visit, measure and give you a price in writing within two days.</p></div><a class="btn" href="tel:+15555550171">Call (555) 555-0171</a></div></section>
+<footer><div class="w"><span>Larkfield Homes, 9 Station Road, Millbrook</span><span>Design sample. The agency, homes and prices are made up. Photos from Unsplash.</span></div></footer>
+<dialog id="dlg" aria-labelledby="dname"><button id="close" aria-label="Close">×</button><div class="d"><img id="dimg" src="img/h8.jpg" alt="" width="1600" height="1067" loading="lazy"><div><h2 id="dname"></h2><p id="dprice"></p><p id="dtext"></p><dl id="dfacts"></dl><ul id="dhas"></ul>
+<div class="pay"><span>About <strong id="pay"></strong> a month</span><label>Deposit <output id="downout"></output><input id="down" type="range" min="5" max="50" step="5" value="20"></label><label>Interest rate <output id="rateout"></output><input id="rate" type="range" min="2" max="10" step="0.25" value="6"></label><small>Loan payment over 30 years, before tax and insurance.</small></div>
+<button class="btn" id="view">Ask for a viewing</button><p role="status" id="said"></p></div></div></dialog>
+<script src="homes.js"></script><script src="app.js"></script>
+</body></html>

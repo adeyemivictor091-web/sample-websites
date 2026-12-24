@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foldwell, UX case study</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How a laundry pickup booking went from nine steps to four, with the flow, wireframes and a clickable prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mint:#a8dcd6;--ink:#14282a;--red:#d8392b;--soft:#51686a;--line:#cddcdc;--wire:#e8eeee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;letter-spacing:-.04em;line-height:1}h1{font-size:clamp(42px,6.2vw,92px)}h2{font-size:clamp(32px,4vw,56px)}h3{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.note{background:var(--ink);color:#d6e6e6;text-align:center;font-size:13px;padding:7px 16px}
+.hero{background:var(--mint);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(740px,calc(100vh - 34px))}.hero>div{padding:clamp(32px,5vw,76px) clamp(24px,4vw,64px) clamp(32px,5vw,76px) max(4vw,18px,calc(50vw - 660px + 4vw));display:flex;flex-direction:column}.hero b{font-size:22px;letter-spacing:-.03em}.hero h1{margin-top:auto;padding-top:40px}.hero p{font-size:20px;max-width:42ch;margin-top:22px}.hero img{height:100%;object-position:62% 50%}
+.pad{padding-block:clamp(60px,8vw,120px)}.lede{max-width:62ch;color:var(--soft);margin-top:18px;font-size:19px}
+.flow{display:grid;gap:34px;margin-top:44px}.flow h3{margin-bottom:14px}.steps{display:flex;gap:6px}.steps li{flex:1;min-height:96px;padding:12px 14px;background:var(--wire);font-weight:600;font-size:16px;line-height:1.25;display:flex;align-items:end;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);padding-left:22px;overflow-wrap:break-word}.steps li:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px}.steps .x{background:#f7d6d1;color:#7a1b12}.steps.n li{background:var(--mint)}
+.wire{background:var(--ink);color:#fff}.wire .lede{color:#c0d3d3}.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:44px}
+.fr{background:#fff;color:#43575a;border-radius:16px;padding:18px 16px;height:430px;display:flex;flex-direction:column;gap:11px;font-size:15px;line-height:1.35}.fr b{color:var(--ink);font-size:18px;line-height:1.2}.bx{background:var(--wire);border-radius:6px;padding:11px 12px;display:flex;justify-content:space-between;gap:8px}.bx.on{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);font-weight:600}.bx.im{height:96px;background:linear-gradient(to top right,#0000 49.6%,#b7c7c8 49.7%,#b7c7c8 50.3%,#0000 50.4%),linear-gradient(to bottom right,#0000 49.6%,#b7c7c8 49.7%,#b7c7c8 50.3%,#0000 50.4%),var(--wire)}.go{margin-top:auto;background:var(--ink);color:#fff;border-radius:6px;padding:13px;text-align:center;font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frames p{margin-top:16px;color:#d3e2e2;font-size:16px}
+.proto{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(30px,7vw,120px);align-items:center}.proto ol{margin-top:26px}.proto ol li{padding:15px 0;border-top:1px solid var(--line);color:var(--soft)}.proto ol li.on{color:var(--ink);font-weight:700}
+.app{height:680px;border:9px solid var(--ink);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:17px}.app .bd{padding:22px 20px;flex:1;overflow:auto}.app h3{font-size:30px;letter-spacing:-.04em;line-height:1.05;margin-bottom:16px}.app img{height:170px;border-radius:14px;margin-bottom:18px}
+.c{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;margin-bottom:8px;font-weight:600}.c small{font-weight:400;color:var(--soft);font-size:15px;display:block}.c[aria-pressed=true]{border-color:var(--ink);background:#e4f5f3}.app .ft{padding:14px 20px 22px;border-top:1px solid var(--line);display:flex;gap:10px}.app .ft button{min-height:56px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;flex:1}.app .ft .bk{flex:0 0 84px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.app dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.app dd{font-weight:700;text-align:right}.app label{font-weight:600;font-size:16px}.app input{width:100%;height:54px;border:1.5px solid #8ea6a8;border-radius:12px;padding:0 14px;margin-top:5px}
+.why{background:var(--mint)}.why .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,38px);margin-top:44px}.why img{height:clamp(200px,20vw,280px)}.why h3{margin:18px 0 6px}
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,96px)}.test li{padding:18px 0;border-top:1px solid var(--line)}.test li b{display:block;font-size:20px}
+footer{background:var(--ink);color:#c0d3d3}footer .w{padding-block:32px;font-size:15px}
+@media(max-width:940px){.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.proto,.test{grid-template-columns:1fr}.app{width:100%;max-width:380px;margin:auto}.steps{flex-wrap:wrap}.steps li{flex:1 1 28%;min-height:74px}}
+@media(max-width:700px){.hero,.why .g{grid-template-columns:1fr}.hero img{height:300px;order:-1}.frames{grid-template-columns:repeat(4,250px);overflow-x:auto;margin-inline:-18px;padding-inline:18px}.why img{height:240px}}
+</style>
+</head>
+<body>
+<div class="note">UX design sample. Foldwell is a made-up laundry service. <a href="../">See all samples</a></div>
+<section class="hero"><div><b>Foldwell</b><h1>Nine steps to wash a shirt is five too many</h1><p>A UX case study: planning how someone books a laundry pickup on their phone, from first tap to done.</p></div><img src="img/basket.jpg" alt="A mint green laundry basket full of clothes" width="1600" height="1067"></section>
+<main>
+<section class="w pad"><h2>Find where people would give up</h2><p class="lede">We mapped the first version of the booking one screen at a time. The red steps ask for work before the customer has seen a price or a pickup time.</p>
+<div class="flow"><div><h3>First version, nine steps</h3><ol class="steps"><li>Home</li><li class="x">Create account</li><li class="x">Confirm email</li><li>Add address</li><li class="x">Count each item</li><li>Pick a day</li><li>Pick a time</li><li>See price</li><li>Pay</li></ol></div>
+<div><h3>New version, four steps</h3><ol class="steps n"><li>How many bags</li><li>Pickup time</li><li>Address</li><li>Check and book</li></ol></div></div></section>
+<section class="wire pad"><div class="w"><h2>Settle the layout before the colours</h2><p class="lede">Plain wireframes keep the talk on what each screen is for. They are quick to change and quick to throw away.</p>
+<div class="frames" tabindex="0" aria-label="Four wireframes"><div><div class="fr"><b>How much washing?</b><div class="bx im"></div><div class="bx"><span>1 bag</span><span>$24</span></div><div class="bx on"><span>2 bags</span><span>$44</span></div><div class="bx"><span>3 bags</span><span>$62</span></div><div class="go">Pick a time</div></div><p>Price is on the first screen, so nobody signs up to find out.</p></div>
+<div><div class="fr"><b>When can we collect?</b><div class="two"><div class="bx on">Today</div><div class="bx">Tomorrow</div></div><div class="bx on">6 to 7 pm</div><div class="bx">7 to 8 pm</div><div class="bx">8 to 9 pm</div><span>Back the next evening</span><div class="go">Add address</div></div><p>Day and time share a screen. The soonest slot is already picked.</p></div>
+<div><div class="fr"><b>Where from?</b><div class="bx" style="height:46px"></div><div class="bx" style="height:46px"></div><span>Leave it with the front desk?</span><div class="two"><div class="bx">Yes</div><div class="bx on">No</div></div><div class="go">Check order</div></div><p>Two fields. The phone can fill both of them in.</p></div>
+<div><div class="fr"><b>All correct?</b><div class="bx"><span>2 bags</span><span>Change</span></div><div class="bx"><span>Today, 6 to 7</span><span>Change</span></div><div class="bx"><span>Address</span><span>Change</span></div><div class="bx on"><span>Total</span><span>$44</span></div><div class="go">Book pickup</div></div><p>One place to fix a mistake without starting again.</p></div></div></div></section>
+<section class="w pad proto"><div><h2>Now try it yourself</h2><p class="lede">This is the finished flow as a working prototype. Tap through it as a customer would.</p><ol id="track"><li>Choose how many bags</li><li>Choose a pickup time</li><li>Say where from</li><li>Check and book</li></ol></div><div class="app"><div class="bd" id="bd" aria-live="polite"></div><div class="ft" id="ft"></div></div></section>
+<section class="why pad"><div class="w"><h2>Three decisions, and the reason for each</h2><div class="g"><div><img src="img/stack.jpg" alt="Folded shirts stacked beside washing machines" width="1200" height="800" loading="lazy"><h3>Count bags, not shirts</h3><p>People know roughly how full a bag is. Nobody wants to count socks to get a price.</p></div><div><img src="img/knits.jpg" alt="Arms holding a stack of folded knitwear" width="1200" height="800" loading="lazy"><h3>No account needed</h3><p>A phone number is enough to send updates. An account can wait until the second order.</p></div><div><img src="img/fold.jpg" alt="Hands folding clothes on a rug" width="1200" height="800" loading="lazy"><h3>Say when it comes back</h3><p>The return time appears with each pickup slot, because that is what people plan around.</p></div></div></div></section>
+<section class="w pad test"><div><h2>What we would test next</h2><p class="lede">A good flow on paper is still a guess. These are the questions to put to five real customers before building.</p></div><ul><li><b>Do people know what fits in a bag?</b>Show the bag photo and ask them to estimate their own washing.</li><li><b>Is the soonest slot the right default?</b>Watch whether they change it, and which way.</li><li><b>Does anyone look for an account?</b>Listen for it. Do not ask about it first.</li></ul></section>
+</main>
+<footer><div class="w">Design sample. The service and prices are made up, and no customer research is claimed. Photos from Unsplash.</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),bags=[['1 bag','About 15 shirts',24],['2 bags','A week for two people',44],['3 bags','A family week',62]],slots=['6 to 7 pm','7 to 8 pm','8 to 9 pm'];
+const s={at:0,bag:1,day:'Today',slot:0,addr:''};
+const pick=(k,v,on,a,b='')=>`<button class="c" data-k="${k}" data-v="${v}" aria-pressed="${on}"><span>${a}${b?`<small>${b[0]}</small>`:''}</span>${b?.[1]?`<span>${b[1]}</span>`:''}</button>`;
+const next=['Pick a time','Add address','Check order','Book pickup','Start again'];
+const back=()=>s.day==='Today'?'tomorrow evening':'the evening after';
+function draw(){
+  const B=$('bd');
+  if(s.at===0)B.innerHTML='<img src="img/basket.jpg" alt="" width="1600" height="1067" loading="lazy"><h3>How much washing?</h3>'+bags.map((b,i)=>pick('bag',i,s.bag===i,b[0],[b[1],'$'+b[2]])).join('');
+  if(s.at===1)B.innerHTML='<h3>When can we collect?</h3>'+['Today','Tomorrow'].map(d=>pick('day',d,s.day===d,d,[`Back ${d==='Today'?'tomorrow evening':'the evening after'}`])).join('')+'<p style="font-weight:700;margin:16px 0 8px">Time</p>'+slots.map((t,i)=>pick('slot',i,s.slot===i,t)).join('');
+  if(s.at===2){B.innerHTML='<h3>Where from?</h3><label>Street and number<input id="addr" autocomplete="off" placeholder="20 Linden Street"></label><p style="margin-top:14px;color:#51686a">The driver sends a text when they are five minutes away.</p>';$('addr').value=s.addr;$('addr').oninput=e=>s.addr=e.target.value}
+  if(s.at===3){B.innerHTML='<h3>All correct?</h3><dl><div><dt>Washing</dt><dd></dd></div><div><dt>Pickup</dt><dd></dd></div><div><dt>From</dt><dd></dd></div><div><dt>Total</dt><dd></dd></div></dl>';const d=B.querySelectorAll('dd');[bags[s.bag][0],`${s.day}, ${slots[s.slot]}`,s.addr||'20 Linden Street','$'+bags[s.bag][2]].forEach((v,i)=>d[i].textContent=v)}
+  if(s.at===4)B.innerHTML=`<img src="img/knits.jpg" alt="" width="1200" height="800" loading="lazy"><h3>Leave your bags by the door</h3><p>We collect ${s.day.toLowerCase()}, ${slots[s.slot]}. Everything comes back folded ${back()}.</p>`;
+  $('ft').innerHTML=(s.at&&s.at<4?'<button class="bk">Back</button>':'')+`<button class="nx">${next[s.at]}</button>`;
+  [...$('track').children].forEach((l,i)=>l.classList.toggle('on',i===s.at));B.scrollTop=0;
+}
+$('bd').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const v=b.dataset.v;s[b.dataset.k]=isNaN(v)?v:+v;draw();$('bd').querySelector(`[data-k="${b.dataset.k}"][data-v="${v}"]`).focus()};
+$('ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.at=b.className==='bk'?s.at-1:(s.at+1)%5;draw();$('ft').querySelector('.nx').focus()};
+draw();
+}
+</script>
+</body></html>

@@ -1,0 +1,19 @@
+{% doc %}
+  A product tile for grids.
+  @param {product} product - The product to show
+{% enddoc %}
+<a class="card" href="{{ product.url }}">
+  <div class="pic">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 900px) 50vw, 25vw' }}
+    {% endif %}
+    {% unless product.available %}
+      <span class="tag">{{ 'product.sold_out' | t }}</span>
+    {% endunless %}
+  </div>
+  <div class="ln">
+    <h3>{{ product.title }}</h3>
+    <span>{{ product.price | money_without_trailing_zeros }}</span>
+  </div>
+  <p>{{ product.type }}</p>
+</a>

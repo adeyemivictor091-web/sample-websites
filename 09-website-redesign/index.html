@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before and after, a website redesign</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Drag the handle to compare an old garage website with its redesign, and see what changed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yel:#f6b91a;--ink:#171a24;--soft:#5b6070;--line:#d9dce3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:.94}h1{font-size:clamp(46px,6.4vw,96px)}h2{font-size:clamp(38px,4.8vw,70px)}
+:focus-visible{outline:3px solid #2f4b7c;outline-offset:3px}
+.note{background:var(--ink);color:#d8dbe5;text-align:center;font-size:13px;padding:7px 16px}
+.hd{background:var(--yel);padding-block:clamp(28px,4vw,56px) clamp(120px,16vw,240px)}.hd .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 60px}.hd p{font-size:20px;max-width:36ch;font-weight:500}
+.cmp{position:relative;margin-top:calc(-1*clamp(94px,13vw,196px));--x:50%;box-shadow:0 20px 60px #171a2447;background:#fff;user-select:none}.cmp img{aspect-ratio:1440/900}.cmp .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--ink);pointer-events:none}.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;transform:translate(-50%,-50%);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp input:focus-visible~i::after{outline:3px solid var(--yel);outline-offset:3px}
+.lab{display:flex;justify-content:space-between;gap:20px;padding-top:16px;font-weight:700}
+.pad{padding-block:clamp(56px,8vw,112px)}table{width:100%;border-collapse:collapse;margin-top:30px}th,td{text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-top:1px solid var(--line)}th{font-size:20px;width:22%}td{width:39%}td:nth-child(2){color:var(--soft)}thead th{border:0;font-size:16px;color:var(--soft);font-weight:500;padding-bottom:6px}
+footer .w{padding-block:28px;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.cmp{margin-inline:-6px}.cmp img{aspect-ratio:390/640;object-position:0 0}table,tbody,tr,th,td{display:block;width:auto}thead{display:none}th{padding:20px 0 0}td{border:0;padding:6px 0 0}td::before{font-weight:700;color:var(--ink)}td:nth-child(2)::before{content:"Before: "}td:nth-child(3)::before{content:"After: "}tr:last-child td:last-child{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="note">Website redesign sample. The garage is made up. <a href="../">See all samples</a></div>
+<div class="hd"><div class="w"><h1>Same garage, new front door</h1><p>Drag the handle to see the old site and the new one. Then open either and use it.</p></div></div>
+<main class="w">
+<div class="cmp" id="cmp"><picture><source media="(max-width:640px)" srcset="img/shot-after-phone.jpg"><img class="new" src="img/shot-after.jpg" alt="The new website: a yellow opening screen with a clear headline and one button" width="1440" height="900"></picture><picture><source media="(max-width:640px)" srcset="img/shot-before-phone.jpg"><img class="old" src="img/shot-before.jpg" alt="The old website: small text, ten menu links and tiny pictures" width="1440" height="900"></picture><input id="r" type="range" min="0" max="100" value="50" aria-label="Show more of the old or the new website"><i></i></div>
+<div class="lab"><a href="before.html">Open the old site</a><a href="after.html">Open the new site</a></div>
+<section class="pad"><h2>What changed, and why</h2><table><thead><tr><th>Part</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><th>First thing you see</th><td>A welcome message</td><td>What the garage does, and that prices are fixed</td></tr>
+<tr><th>Prices</th><td>Ask by phone, reply in five working days</td><td>Tick the jobs and the total adds up</td></tr>
+<tr><th>Opening hours</th><td>Call to find out</td><td>Listed next to the address</td></tr>
+<tr><th>On a phone</th><td>Desktop page, 960 pixels wide</td><td>Fits the screen, with a number you can tap</td></tr>
+<tr><th>Menu</th><td>Ten links</td><td>Three links and the phone number</td></tr>
+<tr><th>Photos</th><td>Thumbnails with borders</td><td>One large picture of the person who does the work</td></tr></tbody></table></section>
+</main>
+<footer><div class="w">Design sample. Both versions were made for this portfolio. Photos from Unsplash.</div></footer>
+<script>{const r=document.getElementById('r');r.oninput=()=>document.getElementById('cmp').style.setProperty('--x',r.value+'%')}</script>
+</body></html>

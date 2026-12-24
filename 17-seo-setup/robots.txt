@@ -1,0 +1,5 @@
+# Example file. On a client's own domain this sits at the top level of the site.
+User-agent: *
+Allow: /
+
+Sitemap: https://adeyemivictor091-web.github.io/sample-websites/17-seo-setup/sitemap.xml

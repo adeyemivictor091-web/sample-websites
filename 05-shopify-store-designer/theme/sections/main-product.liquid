@@ -1,0 +1,59 @@
+{% assign current = product.selected_or_first_available_variant %}
+<div class="w product">
+  <div class="pic">
+    {{ product.featured_image | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(max-width: 900px) 100vw, 55vw' }}
+  </div>
+  <div class="buy">
+    <h1>{{ product.title }}</h1>
+    <p class="price" data-price aria-live="polite">{{ current.price | money_without_trailing_zeros }}</p>
+    {{ product.description }}
+    {% form 'product', product, data-product-form: '' %}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <fieldset>
+            <legend>{{ option.name }}</legend>
+            <div class="opts">
+              {% for value in option.values %}
+                <label>
+                  <input type="radio" data-option name="option-{{ option.position }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                  <span>{{ value }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+      {% endunless %}
+      <div class="qty">
+        <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'product.quantity' | t }}">
+        <button class="btn" type="submit" data-add="{{ 'product.add' | t }}" data-sold="{{ 'product.sold_out' | t }}" {% unless current.available %}disabled{% endunless %}>
+          {% if current.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}
+        </button>
+      </div>
+      <script type="application/json" data-variants>
+        [{% for variant in product.variants %}{ "id": {{ variant.id }}, "available": {{ variant.available }}, "options": {{ variant.options | json }}, "price": {{ variant.price | money_without_trailing_zeros | json }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+      </script>
+    {% endform %}
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.heading }}</summary>
+        <p>{{ block.settings.text }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Fold-out detail",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ]
+}
+{% endschema %}

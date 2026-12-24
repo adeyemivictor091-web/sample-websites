@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rooms and prices, Saltgrass House</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare the four rooms at Saltgrass House and see the total for your dates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="note">Website design sample. Saltgrass House is made up. <a href="../">See all samples</a></div>
+<div class="inner"><header class="w"><a class="logo" href="./">Saltgrass House</a><nav aria-label="Main"><a href="rooms.html" aria-current="page">Rooms</a><a href="visit.html">Your visit</a></nav></header><div class="w"><h1>Four rooms, no two alike</h1><p>Breakfast for everyone in the room is included. Choose your dates and the prices below become your total.</p></div></div>
+<div class="tools"><div class="w"><label>Arrive<input type="date" id="in"></label><label>Leave<input type="date" id="out"></label><label>Guests<select id="guests"><option value="1">1 guest<option value="2">2 guests<option value="3">3 guests<option value="4">4 guests</select></label><output id="sum" for="in out guests"></output></div></div>
+<main class="w pad" id="rooms">
+<article class="room" data-rate="210" data-max="2"><img src="img/gull.jpg" alt="A bright room with a wide window, a sofa and a double bed" width="1200" height="800"><div><h2>The Gull Room</h2><p>The biggest window in the house, with a sofa placed where the light lands.</p><ul><li>King bed, sleeps 2</li><li>Sofa beside the window</li><li>Walk-in shower</li></ul></div></article>
+<article class="room" data-rate="185" data-max="3"><img src="img/garden.jpg" alt="A timber room with glass doors to a small garden" width="1200" height="800" loading="lazy"><div><h2>The Garden Room</h2><p>Ground floor, timber walls and your own door to the garden.</p><ul><li>King bed and a day bed, sleeps 3</li><li>Dogs welcome</li><li>Step-free from the car park</li></ul></div></article>
+<article class="room" data-rate="165" data-max="2"><img src="img/slate.jpg" alt="A dark panelled room with a bed and reading lights" width="1200" height="900" loading="lazy"><div><h2>The Slate Room</h2><p>Dark, calm and at the back of the house. The best sleep we sell.</p><ul><li>Queen bed, sleeps 2</li><li>Quietest side of the house</li><li>Deep bath</li></ul></div></article>
+<article class="room" data-rate="260" data-max="4"><img src="img/library.jpg" alt="A tall room with green curtains, a buttoned sofa and a bed" width="1200" height="900" loading="lazy"><div><h2>The Library Suite</h2><p>Two rooms, tall windows and more books than you will finish.</p><ul><li>King bed and sofa bed, sleeps 4</li><li>Separate sitting room</li><li>Bath and shower</li></ul></div></article>
+</main>
+<footer><div class="w"><div><a class="logo" href="./">Saltgrass House</a><p>Cliff Path, Saltgrass Cove</p></div><div><a href="rooms.html">Rooms and prices</a><a href="visit.html">Getting here</a></div><div><a href="tel:+15555550136">(555) 555-0136</a></div><small>Design sample. The hotel, prices and contact details are made up. Photos from Unsplash.</small></div></footer>
+<script src="dates.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),rooms=[...document.querySelectorAll('.room')];
+rooms.forEach(r=>r.lastElementChild.insertAdjacentHTML('beforeend','<div class="price"><span><b></b><span></span></span><button class="btn">Request this room</button></div><p role="status"></p>'));
+const draw=()=>{const n=Math.round((new Date($('out').value+'T12:00')-new Date($('in').value+'T12:00'))/864e5),g=+$('guests').value;let fit=0;
+rooms.forEach(r=>{const ok=g<=+r.dataset.max,rate=+r.dataset.rate;fit+=ok;r.classList.toggle('no',!ok);r.querySelector('b').textContent=ok?(n>0?`$${rate*n} total`:`$${rate} a night`):`Sleeps ${r.dataset.max}`;r.querySelector('.price span span').textContent=ok?(n>0?`$${rate} x ${n} night${n>1?'s':''}`:'Choose your dates'):'Too small for your group';r.querySelector('button').disabled=!ok});
+$('sum').textContent=n>0?`${n} night${n>1?'s':''}, ${fit} room${fit===1?'':'s'} ${fit===1?"fits":"fit"} your group`:'Choose a leaving date after you arrive'};
+['in','out','guests'].forEach(i=>$(i).addEventListener('change',draw));
+$('rooms').onclick=e=>{const b=e.target.closest('button');if(b)b.closest('.room').querySelector('[role=status]').textContent='This is a design sample, so nothing was sent. On a live site the hotel gets this request.'};
+draw();
+}
+</script>
+</body></html>

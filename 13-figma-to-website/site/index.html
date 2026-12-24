@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slow Harbour Coffee subscriptions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fresh coffee by post. Pick a plan by how much you drink and skip a month whenever you like.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cherry:#8a1c2c;--pink:#f7dfdc;--steel:#b7cbd2;--ink:#241516;--soft:#6d5658;--side:max(20px,min(80px,5.556vw))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header,.plans,.promise>div{max-width:1440px;margin-inline:auto;padding-inline:var(--side)}
+header{height:88px;display:flex;align-items:center;gap:0 34px}.logo{font-size:26px;font-weight:700;letter-spacing:-.5px;color:var(--cherry);text-decoration:none;margin-right:auto}header nav{display:flex;gap:35px}header nav a{font-weight:500;text-decoration:none;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:680px;background:var(--cherry);color:#fff}.hero>img{height:100%}
+.hero>div{padding:48px 24px 48px max(var(--side),calc(50vw - 640px));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+h1{font-size:clamp(46px,6.389vw,92px);line-height:1;letter-spacing:-.0326em}.hero p{font-size:22px;line-height:33px;color:var(--pink);margin:27px 0 28px;max-width:400px}
+.btn{display:inline-grid;place-items:center;height:60px;min-width:190px;padding:0 24px;border-radius:30px;background:var(--cherry);color:#fff;font-size:19px;font-weight:700;text-decoration:none;white-space:nowrap}.btn.l{background:var(--pink);color:var(--cherry)}.btn:hover{filter:brightness(1.12)}
+.plans{padding-top:86px;padding-bottom:62px}h2{font-size:clamp(36px,4.167vw,60px);letter-spacing:-.0334em;line-height:1.2}
+.plans ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:38px}.plans img{aspect-ratio:400/320}.plans li>div{display:flex;justify-content:space-between;gap:12px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.5px;margin-top:15px}.plans h3{font-size:inherit;letter-spacing:inherit}.plans b{color:var(--cherry)}.plans p{color:var(--soft);margin-top:4px;line-height:27px}
+.promise{background:var(--steel)}.promise>div{min-height:260px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px 40px;padding-block:40px}.promise h2{font-size:clamp(34px,3.612vw,52px);letter-spacing:-.0289em}.promise p{font-size:20px;line-height:30px;margin-top:3px}
+footer{max-width:1440px;margin:auto;padding:26px var(--side);font-size:15px;color:var(--soft)}
+@media(max-width:860px){header{height:auto;padding-block:16px;flex-wrap:wrap}header nav{gap:24px}.logo{width:100%}.hero{grid-template-columns:1fr}.hero>img{order:-1;height:320px}.hero>div{padding:36px var(--side) 40px}.plans{padding-block:56px}.plans ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">Slow Harbour Coffee</a><nav aria-label="Main"><a href="#plans">Plans</a><a href="#how">How it works</a></nav></header>
+<main>
+<section class="hero"><div><h1>Fresh coffee, before the old bag runs out</h1><p>Roasted on Monday, posted on Tuesday, on your counter by the weekend.</p><a class="btn l" href="#plans">Pick a plan</a></div><img src="pour.jpg" alt="A barista pouring water through two coffee filters" width="720" height="680"></section>
+<section class="plans" id="plans"><h2>How much do you drink?</h2><ul>
+<li><img src="porta.jpg" alt="Two coffee handles, one with beans and one with ground coffee" width="400" height="320" loading="lazy"><div><h3>One cup a day</h3><b>$19</b></div><p>One 12 oz bag, once a month</p></li>
+<li><img src="trio.jpg" alt="Coffee as beans, grounds and a finished latte" width="400" height="320" loading="lazy"><div><h3>Two of you</h3><b>$35</b></div><p>Two 12 oz bags, once a month</p></li>
+<li><img src="latte.jpg" alt="A latte on a bed of coffee beans" width="400" height="320" loading="lazy"><div><h3>The whole office</h3><b>$140</b></div><p>Five pound box, twice a month</p></li></ul></section>
+<section class="promise" id="how"><div><div><h2>Skip a month whenever you like</h2><p>No calls and no forms. Two taps before the first of the month.</p></div><a class="btn" href="#plans">Start now</a></div></section>
+</main>
+<footer>Design sample. Slow Harbour Coffee is made up. Photos from Unsplash. <a href="../">Back to the comparison</a></footer>
+</body></html>

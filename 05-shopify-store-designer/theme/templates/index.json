@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Pots that earn their shelf",
+        "text": "Mugs, bowls and vases thrown by hand in small batches. No two dry quite the same.",
+        "button": "See what is in",
+        "link": "shopify://collections/all"
+      }
+    },
+    "grid": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Fresh from the kiln",
+        "collection": "all",
+        "limit": 8
+      }
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "heading": "One wheel, one pair of hands",
+        "text": "<p>Every piece starts as a ball of clay the size of a grapefruit. It is thrown on Monday, trimmed on Wednesday and fired at the weekend. What survives goes on sale.</p>"
+      }
+    },
+    "promises": {
+      "type": "promises",
+      "blocks": {
+        "a": {
+          "type": "promise",
+          "settings": {
+            "heading": "Safe in the dishwasher",
+            "text": "Fired to stoneware, so everyday use will not wear it out."
+          }
+        },
+        "b": {
+          "type": "promise",
+          "settings": {
+            "heading": "Arrives whole, or we remake it",
+            "text": "Send a photo of any breakage within a week."
+          }
+        },
+        "c": {
+          "type": "promise",
+          "settings": {
+            "heading": "Packed without plastic",
+            "text": "Paper, card and a lot of patience."
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "grid",
+    "story",
+    "promises"
+  ]
+}

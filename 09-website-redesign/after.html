@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tannery Road Garage, car repairs and servicing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fixed prices for servicing, brakes and tyres. Pick the job, see the cost and call to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yel:#f6b91a;--ink:#171a24;--blue:#2f4b7c;--soft:#5b6070;--line:#d9dce3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}ul,ol{padding:0;list-style:none}fieldset{border:0;padding:0}
+h1,h2,h3{text-wrap:balance}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:auto;object-fit:cover}[hidden]{display:none!important}
+.w{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:.92}h1{font-size:clamp(56px,8.6vw,132px)}h2{font-size:clamp(42px,5.4vw,80px)}h3{font-size:22px;font-weight:700}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.note{background:var(--ink);color:#d8dbe5;text-align:center;font-size:13px;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--blue)}
+.hero{background:var(--yel)}header{display:flex;align-items:center;gap:30px;padding-block:18px}.logo{font-size:clamp(23px,2.4vw,30px);margin-right:auto;text-decoration:none}nav{display:flex;gap:28px}nav a{font-weight:700;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:stretch}.g>div{padding:clamp(28px,5vw,76px) clamp(20px,3vw,48px) clamp(32px,5vw,70px) max(4vw,18px,calc(50vw - 660px + 4vw));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}.g p{font-size:21px;max-width:32ch;margin:22px 0 28px;font-weight:500}.g img{height:clamp(320px,47vw,680px);object-position:68% 50%}
+.pad{padding-block:clamp(60px,8vw,120px)}
+.price .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 50px;margin-bottom:34px}.price .top p{max-width:36ch;color:var(--soft)}
+#jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,6vw,96px)}#jobs label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px 0;border-top:1px solid var(--line);cursor:pointer}#jobs input{width:22px;height:22px;accent-color:var(--blue);margin:0}#jobs b{font-size:20px}#jobs small{display:block;font-size:16px;color:var(--soft)}
+.tot{position:sticky;bottom:0;background:var(--yel);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 30px;padding:16px 24px;margin-top:26px;font-weight:700;font-size:20px}.tot strong{font:700 46px/1 "Barlow Condensed",sans-serif;margin-right:10px}
+.how{background:var(--ink);color:#fff}.how .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,38px)}.how h2{grid-column:1/-1;margin-bottom:14px}.how img{height:clamp(200px,20vw,290px)}.how h3{margin:18px 0 6px}.how p{color:#c8ccd9}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}.find dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.find dd{font-weight:700}.find p{margin:18px 0 26px;font-size:20px;max-width:36ch}
+footer .w{padding-block:30px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:820px){nav{display:none}.g,.how .w,.find,#jobs{grid-template-columns:minmax(0,1fr)}.g img{order:-1;height:300px}.how img{height:240px}header .btn{min-height:46px;padding:0 18px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="note">Website redesign sample, the new version. <a href="./">Compare with the old one</a></div>
+<div class="hero"><header class="w"><a class="logo" href="#top">Tannery Road Garage</a><nav aria-label="Main"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#find">Find us</a></nav><a class="btn" href="tel:+15555550148">(555) 555-0148</a></header>
+<div class="g" id="top"><div><h1>Fixed properly. Priced up front.</h1><p>Servicing, brakes and tyres for any make. Most jobs are done the day you bring it in.</p><a class="btn" href="#prices">See what it costs</a></div><img src="img/jeep.jpg" alt="A smiling mechanic beside a yellow 4x4 with its bonnet up" width="1700" height="1133"></div></div>
+<main>
+<section class="w pad price" id="prices"><div class="top"><h2>Tick the job, see the price</h2><p>Parts and labour included for most cars. If we find anything else, we call before we touch it.</p></div><div><div id="jobs"></div><div class="tot"><span aria-live="polite"><strong id="sum"></strong><span id="what"></span></span><a class="btn" href="tel:+15555550148">Call to book</a></div></div></section>
+<section class="how pad" id="how"><div class="w"><h2>In by nine, back by five</h2><div><img src="img/bonnet.jpg" alt="A mechanic checking the engine of a car" width="1200" height="675" loading="lazy"><h3>We look first</h3><p>A quick check before any work, so the price you were given still stands.</p></div><div><img src="img/tyre.jpg" alt="Gloved hands holding a tyre and wheel" width="1200" height="800" loading="lazy"><h3>We send you photos</h3><p>You see the worn part on your phone, then you decide.</p></div><div><img src="img/oil.jpg" alt="Oil being poured into an engine" width="1200" height="800" loading="lazy"><h3>You get it in writing</h3><p>Every job leaves with a sheet of what was done and what can wait.</p></div></div></section>
+<section class="w pad find" id="find"><div><h2>Under the railway arch</h2><p>40 Tannery Road, Eastfield. Drop your keys in the box if you are early.</p><a class="btn" href="tel:+15555550148">(555) 555-0148</a></div><dl><div><dt>Monday to Friday</dt><dd>8 am to 6 pm</dd></div><div><dt>Saturday</dt><dd>9 am to 1 pm</dd></div><div><dt>Sunday</dt><dd>Closed</dd></div></dl></section>
+</main>
+<footer><div class="w">Design sample. The garage, prices and contact details are made up. Photos from Unsplash.</div></footer>
+<script>
+{
+const jobs=[['Full service','Oil, filters, fluids and 40 checks',180],['Oil and filter change','While you wait',65],['Front brake pads','Pads and fitting',140],['Four tyres fitted','Mid-range, balanced, old ones taken',340],['Battery','Supplied, fitted and tested',125],['Air conditioning recharge','With a leak test',85]],$=i=>document.getElementById(i);
+$('jobs').innerHTML=jobs.map(([n,t,p],i)=>`<label><input type="checkbox" value="${i}" ${i===0?'checked':''}><span><b>${n}</b><small>${t}</small></span><b>$${p}</b></label>`).join('');
+const draw=()=>{const on=[...document.querySelectorAll('#jobs input:checked')].map(i=>jobs[i.value]);$('sum').textContent='$'+on.reduce((a,j)=>a+j[2],0);$('what').textContent=on.length?`for ${on.length} job${on.length>1?'s':''}`:'Pick a job above'};
+$('jobs').onchange=draw;draw();
+}
+</script>
+</body></html>

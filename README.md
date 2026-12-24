@@ -1,9 +1,33 @@
-# Sample websites
+# Website design samples by Value Consultant Enterprise
 
-Three homepage design samples for small service businesses. The businesses are made up, and the forms do not send anything.
+One working example for each of 17 roles. See them all at **https://adeyemivictor091-web.github.io/sample-websites/**
 
-- `ember-and-rice/`: restaurant with a menu and pickup order
-- `wren-and-coil/`: hair and beauty salon with prices and booking
-- `brightnail/`: home repair with a job picker and running price
+| | Role | Folder | Live page |
+|---|---|---|---|
+| 1 | Web designer | [`01-web-designer`](01-web-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/01-web-designer/) |
+| 2 | Web developer | [`02-web-developer`](02-web-developer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/02-web-developer/) |
+| 3 | Front-end developer | [`03-front-end-developer`](03-front-end-developer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/03-front-end-developer/) |
+| 4 | Landing page designer | [`04-landing-page-designer`](04-landing-page-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/04-landing-page-designer/) |
+| 5 | Shopify store designer | [`05-shopify-store-designer`](05-shopify-store-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/05-shopify-store-designer/) |
+| 6 | WordPress designer | [`06-wordpress-designer`](06-wordpress-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/06-wordpress-designer/) |
+| 7 | UI designer | [`07-ui-designer`](07-ui-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/07-ui-designer/) |
+| 8 | UX designer | [`08-ux-designer`](08-ux-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/08-ux-designer/) |
+| 9 | Website redesign specialist | [`09-website-redesign`](09-website-redesign/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/09-website-redesign/) |
+| 10 | Portfolio and personal website designer | [`10-portfolio-website`](10-portfolio-website/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/10-portfolio-website/) |
+| 11 | Small business website designer | [`11-small-business-website`](11-small-business-website/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/brightnail/) |
+| 12 | Booking or restaurant menu page designer | [`12-booking-and-menu-pages`](12-booking-and-menu-pages/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/ember-and-rice/) |
+| 13 | Figma-to-website developer | [`13-figma-to-website`](13-figma-to-website/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/13-figma-to-website/) |
+| 14 | Email template designer | [`14-email-template-designer`](14-email-template-designer/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/14-email-template-designer/) |
+| 15 | Website maintenance and updates | [`15-website-maintenance`](15-website-maintenance/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/15-website-maintenance/) |
+| 16 | Website copywriter | [`16-website-copywriter`](16-website-copywriter/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/16-website-copywriter/) |
+| 17 | Basic SEO setup | [`17-seo-setup`](17-seo-setup/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/17-seo-setup/) |
 
-Each site is an `index.html` file with its photos in `img/`. Photo sources are listed in each `PHOTO-CREDITS.md`. The front page linking to all three is the `index.html` in the main folder.
+The businesses are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
+
+## Changing the name or contact details
+
+They appear only in `index.html` in the main folder. Search it for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
+
+## Publishing
+
+The live site is published from the `gh-pages` branch.
