@@ -22,6 +22,16 @@ One working example for each of 17 roles. See them all at **https://adeyemivicto
 | 16 | Website copywriter | [`16-website-copywriter`](16-website-copywriter/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/16-website-copywriter/) |
 | 17 | Basic SEO setup | [`17-seo-setup`](17-seo-setup/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/17-seo-setup/) |
 
+## Data services
+
+| Piece | Folder | Live page |
+|---|---|---|
+| Web dashboard: 8,790 Netflix titles | [`18-data-dashboard`](18-data-dashboard/) | [Open](https://adeyemivictor091-web.github.io/sample-websites/18-data-dashboard/) |
+
+The dashboard is our own analysis project. It is not affiliated with Netflix.
+
+## About the samples
+
 The businesses are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
 
 ## Changing the name or contact details
