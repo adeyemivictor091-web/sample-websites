@@ -35,9 +35,9 @@ table Orders
 
 	/// December 2011 covers nine days only.
 	measure 'Change on last month' =
-			VAR Before = [Net sales last month]
+			VAR PriorSales = [Net sales last month]
 			RETURN
-			    IF ( NOT ISBLANK ( Before ), DIVIDE ( [Net sales] - Before, Before ) )
+			    IF ( NOT ISBLANK ( PriorSales ), DIVIDE ( [Net sales] - PriorSales, PriorSales ) )
 		formatString: +0%;-0%;0%
 
 	/// Share of the sales that carry a customer number.
