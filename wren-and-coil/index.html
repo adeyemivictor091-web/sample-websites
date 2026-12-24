@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wren & Coil hair studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Braids, natural hair, nails and brows. See prices and times, then pick your appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#f9bccb;--plum:#470c2c;--teal:#0b6a69;--gold:#e9a92c;--soft:#74405a;--line:#f0d5dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--plum);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:clamp(32px,4vw,46px)}h3{margin:0;font-size:19px}p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:4px;background:var(--teal);color:#fff;font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#075453}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.note{background:var(--plum);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{background:var(--pink);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:26px;min-height:70px}
+.logo{font:600 27px/1 "Bodoni Moda",serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}header .btn{min-height:44px}
+.hero{background:var(--pink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero .txt{align-self:center;padding-block:56px}.hero p{font-size:19px;max-width:36ch;margin:20px 0 28px}
+.hero svg{overflow:visible;display:block;width:100%;height:min(650px,80vh)}
+.hero .txt span{display:block;margin-top:22px;font-weight:600}
+.book{padding-block:clamp(48px,7vw,92px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);margin-top:28px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 30px}legend{font:600 25px "Bodoni Moda",serif;padding:0 0 6px}
+.svc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.svc input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--plum);border-radius:6px;cursor:pointer}
+.svc input:checked{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");border-color:var(--teal)}
+.svc b{display:block;font-size:18px}.svc span{color:var(--soft);font-size:16px}.svc em{font-style:normal;text-align:right;font-weight:700;font-size:18px}.svc em small{display:block;font-weight:500;font-size:15px;color:var(--soft)}
+.pick{background:var(--plum);color:#fff;padding:clamp(20px,3vw,32px);border-radius:6px;position:sticky;top:92px}
+.pick :focus-visible{outline-color:var(--pink)}
+.sum{display:flex;justify-content:space-between;align-items:end;gap:14px}.sum b{font:600 46px/1 "Bodoni Moda",serif}.sum span{text-align:right}
+.pick h3{margin:22px 0 9px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips button{min-height:48px;border:1px solid #ffffff66;border-radius:4px;background:none;color:#fff;font:600 15px/1.2 "Instrument Sans",sans-serif;cursor:pointer;padding:6px 4px}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--plum)}.chips button:disabled{opacity:.42;text-decoration:line-through;cursor:default}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pick label{font-weight:600;font-size:15px}
+.pick input{display:block;width:100%;height:48px;margin-top:4px;border:0;border-radius:4px;padding:0 12px;font:16px "Instrument Sans",sans-serif;background:#fff;color:var(--plum)}
+.pick .btn{width:100%;margin-top:16px;background:var(--pink);color:var(--plum);white-space:normal}.pick .btn:hover{background:#fff}.pick [role=status]{margin-top:12px;min-height:1.5em}
+#when{margin-top:18px;font-weight:600;color:var(--pink)}
+.styles{background:var(--teal);color:#fff;padding-block:clamp(48px,7vw,88px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:30px}
+.tiles svg{display:block;width:100%;aspect-ratio:4/5;background:#c98a62;border-radius:200px 200px 6px 6px;margin-bottom:14px}
+.prep{background:var(--pink)}.prep .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);padding-block:clamp(48px,7vw,88px)}
+dl{margin:22px 0 0}dl div{padding:13px 0;border-top:1px solid #470c2c33}dt{font-weight:700}dd{margin:0}
+.hrs div{display:flex;justify-content:space-between;gap:12px}address{font-style:normal;margin-top:20px}
+footer{background:var(--plum);color:#fbdbe4}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;padding-block:28px;font-size:15px}
+.bar{display:none;position:fixed;inset:auto 12px 12px;z-index:6;min-height:54px;padding:0 20px;justify-content:space-between;align-items:center;background:var(--plum);color:#fff;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #0003}
+@media(max-width:900px){.bar.on{display:flex}.cols{grid-template-columns:minmax(0,1fr)}.pick{position:static}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav{display:none}.hero .wrap,.prep .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:0}.hero .txt{padding-block:36px 14px}.hero svg{height:430px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Website design sample. Wren &amp; Coil is a made-up salon.</div>
+<header><div class="wrap"><a class="logo" href="#top">Wren &amp; Coil</a><nav aria-label="Main"><a href="#book">Prices</a><a href="#styles">Styles</a><a href="#visit">Visit</a></nav><a class="btn" href="#book">Book now</a></div></header>
+<section class="hero" id="top"><div class="wrap"><div class="txt"><h1>Braids that sit light and last for weeks</h1><p>A small studio for braids, natural hair, nails and brows. One client per chair, with the price and finish time shown before you book.</p><a class="btn" href="#book">Choose your services</a><span>Wednesday to Sunday, 214 Alder Row, Eastfield</span></div>
+<svg id="art" viewBox="0 0 620 660" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Back view of a braided updo with gold cuffs and hoop earrings"></svg></div></section>
+<main>
+<section class="book" id="book"><div class="wrap"><h2>Plan your appointment</h2><div class="cols"><div id="svcs"></div>
+<form class="pick" id="form"><div class="sum"><b id="price"></b><span id="len"></span></div><h3>Day</h3><div class="chips" id="days"></div><h3>Start time</h3><div class="chips" id="times"></div><p id="when"></p><div class="two" style="margin-top:16px"><label>Name<input id="name" autocomplete="name" required></label><label>Phone<input id="phone" type="tel" autocomplete="tel" required></label></div><button class="btn">Request this appointment</button><p role="status" id="sent"></p></form></div></div></section>
+<section class="styles" id="styles"><div class="wrap"><h2>How long each style lasts</h2><div class="tiles" id="tiles"></div></div></section>
+<section class="prep" id="visit"><div class="wrap"><div><h2>Before you come in</h2><dl><div><dt>Hair</dt><dd>Arrive washed, dry and detangled for braids. Add a wash to your booking if you would rather we do it.</dd></div><div><dt>Extensions</dt><dd>Included in the braid price in black and browns. Bring your own for other colours.</dd></div><div><dt>Changing your booking</dt><dd>Free until 24 hours before. After that we charge half.</dd></div><div><dt>Children</dt><dd>Welcome from age five, with an adult in the studio.</dd></div></dl></div>
+<div><h2>Visit the studio</h2><dl class="hrs"><div><dt>Wednesday to Sunday</dt><dd>9 am to 7 pm</dd></div><div><dt>Monday and Tuesday</dt><dd>Closed</dd></div></dl><address>214 Alder Row, Eastfield<br>(312) 555-0167<br>Step-free entrance on Pine Lane.</address></div></div></section>
+</main>
+<a class="bar" id="bar" href="#form"><span id="blen"></span><span>Pick a time</span></a>
+<footer><div class="wrap"><span>Wren &amp; Coil, 214 Alder Row, Eastfield</span><span>Design sample. The salon, prices and contact details are made up.</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---------- services: name, description, price, minutes ----------
+const S=[['Hair',[['Knotless braids','Medium size, mid-back length',140,270],['Cornrows','Up to ten rows, straight back or curved',60,90],['Two-strand twists','On natural hair, wash included',75,120],['Loc retwist','Roots only, with a simple style',80,120],['Wash and blow-dry','Shampoo, mask, heat protection',45,60]]],
+['Nails',[['Gel manicure','Shape, cuticles, one colour',35,45],['Pedicure','Soak, scrub, polish',45,60]]],['Brows and lashes',[['Brow shape','Thread or wax',18,15],['Classic lash set','Natural length',75,90]]]];
+const all=S.flatMap(x=>x[1]),OPEN=540,CLOSE=1140,T=[540,600,660,720,810,900,960,1020,1080];
+let on=['Cornrows','Brow shape'],day=0,time=600;
+const clock=m=>`${(m/60|0)%12||12}${m%60?':'+String(m%60).padStart(2,'0'):''} ${m<720?'am':'pm'}`,len=m=>[m>=60?`${m/60|0} hr`:'',m%60?`${m%60} min`:''].filter(Boolean).join(' ');
+const days=[];for(let i=1;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!==1&&d.getDay()!==2)days.push(d)}
+const dl=(d,l)=>d.toLocaleDateString('en-US',{weekday:l||'short',month:l||'short',day:'numeric'});
+$('svcs').innerHTML=S.map(([c,l])=>`<fieldset><legend>${c}</legend>${l.map(([n,t,p,m])=>`<label class="svc"><input type="checkbox" value="${n}"><div><b>${n}</b><span>${t}</span></div><em>$${p}<small>${len(m)}</small></em></label>`).join('')}</fieldset>`).join('');
+const draw=()=>{const l=all.filter(x=>on.includes(x[0])),p=l.reduce((a,x)=>a+x[2],0),m=l.reduce((a,x)=>a+x[3],0);
+document.querySelectorAll('.svc input').forEach(i=>i.checked=on.includes(i.value));
+const fits=t=>t+m<=CLOSE;if(!fits(time)){time=T.filter(fits).pop()??null}else if(time===null)time=600;
+$('price').textContent='$'+p;$('len').textContent=l.length?`${l.length} service${l.length>1?'s':''}, ${len(m)}`:'Pick a service to start';
+$('blen').textContent=l.length?`$${p}, ${len(m)}`:'No services yet';
+$('days').innerHTML=days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===day}">${dl(d)}</button>`).join('');
+$('times').innerHTML=T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===time}" ${fits(t)?'':'disabled'}>${clock(t)}</button>`).join('');
+$('when').textContent=!l.length?'':time===null?'That is more than one day of work. Please remove a service or call us.':`${dl(days[day],'long')}, ${clock(time)} to ${clock(time+m)}`};
+$('svcs').onchange=e=>{const v=e.target.value;on=e.target.checked?[...on,v]:on.filter(x=>x!==v);if(time===null)time=600;draw()};
+$('form').onclick=e=>{const b=e.target.closest('[data-d],[data-t]');if(!b)return;const k=b.dataset.d?'d':'t',v=b.dataset[k];k==='d'?day=+v:time=+v;draw();$('form').querySelector(`[data-${k}="${v}"]`).focus()};
+$('form').onsubmit=e=>{e.preventDefault();if(!on.length||time===null){$('sent').textContent='Please pick at least one service that fits in a day.';return}$('sent').textContent='This is a design sample, so nothing was sent. On a live site the salon gets this request by email.';$('name').value=$('phone').value=''};
+// ---------- braid drawing: plaits laid along a curve ----------
+const B=(a,b,c,w,col=['#3a1a1e','#54282a'],hi='#8a4a42')=>{const P=t=>[0,1].map(i=>(1-t)**2*a[i]+2*t*(1-t)*b[i]+t*t*c[i]);let L=0,q=a;for(let i=1;i<=20;i++){const z=P(i/20);L+=Math.hypot(z[0]-q[0],z[1]-q[1]);q=z}
+const n=Math.max(3,Math.round(L/(w*.42)));let o='';for(let i=0;i<=n;i++){const t=i/n,[x,y]=P(t),[u,v]=P(Math.min(1,t+.01)),[g,h]=P(Math.max(0,t-.01)),an=Math.atan2(v-h,u-g)*57.3,k=i%2?1:-1;
+o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${an.toFixed(1)})"><g transform="translate(0 ${k*w*.17}) rotate(${k*-36})"><ellipse rx="${w*.52}" ry="${w*.3}" fill="${col[i%2]}" stroke="#210c12" stroke-width="${w*.05}"/><path d="M${-w*.28} ${-w*.08}q${w*.26} ${-w*.13} ${w*.52} 0" stroke="${hi}" stroke-width="${w*.07}" fill="none" stroke-linecap="round"/></g></g>`}return o};
+const cuff=(x,y,a,w)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-9" y="${-w/2}" width="18" height="${w}" rx="5" fill="#b87a12"/><rect x="-9" y="${-w/2}" width="18" height="${w*.55}" rx="5" fill="#ffd36b"/></g>`;
+const rows=[-5,-4,-3,-2,-1,0,1,2,3,4,5].sort((a,b)=>Math.abs(b)-Math.abs(a)).map(i=>{const x=310+i*23,y=452-Math.abs(i)**2*4;return B([x,y],[310+i*33,330],[310+i*11,222],26)}).join('');
+let bun='';[[128,34,0],[98,34,.5],[66,34,1],[34,32,1.5]].forEach(([q,w,o])=>{for(let k=0;k<4;k++){const a=o+k*1.5708,b=a+1.5708,p=t=>[310+Math.cos(t)*q,142+Math.sin(t)*q*.84],m=(a+b)/2,z=q*1.414;bun+=B(p(a),[310+Math.cos(m)*z,142+Math.sin(m)*z*.84],p(b),w)}});
+$('art').innerHTML=`<defs><linearGradient id="sk" x1="0" x2="1"><stop stop-color="#a8623d"/><stop offset="1" stop-color="#7a3f27"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12908c"/><stop offset="1" stop-color="#0b6a69"/></linearGradient></defs>
+<circle cx="322" cy="300" r="286" fill="#ee6f8c"/><circle cx="300" cy="280" r="270" fill="#f58ba2"/>
+<path d="M248 420C250 500 240 530 160 556 70 584 30 610 10 680H610C590 610 550 584 460 556 380 530 370 500 372 420Z" fill="url(#sk)"/>
+<path d="M249 450q61 56 122 0l1 42q-60 44-124 0z" fill="#5c2c1b" opacity=".55"/>
+<path d="M118 570C60 590 28 620 10 680H610C592 620 560 590 502 570 440 640 180 640 118 570Z" fill="url(#tp)"/><path d="M118 570C180 640 440 640 502 570" stroke="#7fd6cf" stroke-width="7" fill="none"/>
+<ellipse cx="177" cy="352" rx="19" ry="36" fill="#a8623d"/><ellipse cx="443" cy="352" rx="19" ry="36" fill="#7a3f27"/>
+<path d="M180 330C172 240 230 190 310 190S448 240 440 330C436 400 390 462 310 462S184 400 180 330Z" fill="#2a1016"/>${rows}
+<ellipse cx="314" cy="152" rx="146" ry="126" fill="#2a1016"/>${bun}<circle cx="310" cy="142" r="20" fill="#54282a" stroke="#210c12" stroke-width="2"/>
+${cuff(262,262,72,30)}${cuff(362,276,104,30)}${cuff(310,300,90,30)}${cuff(212,82,-52,38)}${cuff(424,186,112,38)}
+<g fill="none" stroke-width="9"><circle cx="172" cy="424" r="36" stroke="#b87a12"/><circle cx="171" cy="422" r="36" stroke="#ffd36b" stroke-width="5"/><circle cx="450" cy="424" r="36" stroke="#b87a12"/><circle cx="449" cy="422" r="36" stroke="#ffd36b" stroke-width="5"/></g>`;
+const V=(n,w,f)=>[...Array(n)].map((_,i)=>f((i+.5)*200/n,i,w)).join('');
+const twist=(x,w,c)=>[...Array(Math.ceil(270/(w*.55)))].map((_,j)=>`<ellipse cx="${x}" cy="${j*w*.55}" rx="${w*.56}" ry="${w*.3}" transform="rotate(-38 ${x} ${j*w*.55})" fill="${c[j%2]}" stroke="#210c12"/>`).join('');
+const loc=(x,w)=>`<path d="M${x}-5q7 65 0 130t0 130" stroke="#210c12" stroke-width="${w}" fill="none"/><path d="M${x-2}-5q7 65 0 130t0 130" stroke="#6b3a30" stroke-width="${w-5}" fill="none" stroke-dasharray="7 2.5"/>`;
+$('tiles').innerHTML=[['Knotless braids','6 to 8 weeks','Braids start with your own hair, so there is less pull at the root.',V(9,21,(x,i,w)=>B([x,-5],[x,125],[x,262],w))],['Cornrows','2 to 3 weeks','Flat to the scalp. A good base under wigs too.',V(5,28,(x,i,w)=>B([x,-5],[x+(i%2?26:26),125],[x,262],w))],['Two-strand twists','2 to 4 weeks','Wear them as they are, then undo them for a twist-out.',V(7,28,(x,i,w)=>twist(x,w,['#3a1a1e','#6b3a30']))],['Locs','Retwist every 4 to 6 weeks','We tidy the roots and leave the lengths to grow.',V(8,21,(x,i,w)=>loc(x,w,i))]].map(([n,t,d,g])=>`<div><svg viewBox="0 0 200 250" aria-hidden="true">${g}</svg><h3>${n}</h3><b>${t}</b><p>${d}</p></div>`).join('');
+// phone bar: shown while the services are on screen and the booking panel is not
+const barEl=$('bar'),seen={};
+const barObs=new IntersectionObserver(l=>{l.forEach(x=>seen[x.target.id]=x.isIntersecting);barEl.classList.toggle('on',!!seen.svcs&&!seen.form)});
+['svcs','form'].forEach(i=>barObs.observe($(i)));
+const H=window.claude?.hot,start=d=>{if(d?.on){on=d.on;day=d.day;time=d.time;$('name').value=d.n;$('phone').value=d.p}draw()};
+H?.snapshot?.(()=>({on,day,time,n:$('name').value,p:$('phone').value}));H?.ready?H.ready(start):start(H?.data);
+}
+</script>
+</body></html>
