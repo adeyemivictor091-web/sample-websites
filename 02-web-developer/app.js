@@ -20,7 +20,7 @@ function draw(){
   $('maxout').textContent=+$('max').value>=1200000?'Any price':'Up to '+usd($('max').value);
   $('count').textContent=`${list.length} home${list.length===1?'':'s'}${onlySaved?' saved':' for sale'}`;
   $('savedcount').textContent=`Saved homes (${saved.size})`;$('saved').setAttribute('aria-pressed',onlySaved);
-  $('list').innerHTML=list.map(h=>`<li>${heart(h.id)}<button class="home" data-open="${h.id}"><img src="img/${h.img}.jpg" alt="${h.alt}" loading="lazy">${h.days<=5?'<span class="new">New this week</span>':''}<span class="row"><b>${usd(h.price)}</b><span>${h.area}</span></span><span class="nm">${h.name}</span><span class="ft">${h.beds} beds, ${h.baths} baths, ${h.sqft.toLocaleString('en-US')} sq ft</span></button></li>`).join('');
+  $('list').innerHTML=list.map(h=>`<li>${heart(h.id)}<button class="home" data-open="${h.id}"><span class="fr"><img src="img/${h.img}.jpg" alt="${h.alt}" loading="lazy"></span>${h.days<=5?'<span class="new">New this week</span>':''}<span class="row"><b>${usd(h.price)}</b><span>${h.area}</span></span><span class="nm">${h.name}</span><span class="ft">${h.beds} beds, ${h.baths} baths, ${h.sqft.toLocaleString('en-US')} sq ft</span></button></li>`).join('');
   $('none').hidden=!!list.length;
   const p=new URLSearchParams();fields.forEach(f=>{const d=$(f).dataset.d||'';if($(f).value!==d)p.set(f,$(f).value)});
   try{history.replaceState(null,'',(p.size?'?'+p:location.pathname)+location.hash)}catch{}
@@ -31,7 +31,8 @@ function monthly(){
 }
 function show(id){
   open=homes.find(h=>h.id===id);if(!open)return;
-  $('dimg').src=`img/${open.img}.jpg`;$('dimg').alt=open.alt;$('dname').textContent=open.name;$('dprice').textContent=usd(open.price);
+  const pics=[{img:open.img,alt:open.alt},...open.more];$('dimg').src=`img/${open.img}.jpg`;$('dimg').alt=open.alt;
+  $('thumbs').innerHTML=pics.map((p,i)=>`<button data-pic="${i}" aria-pressed="${!i}" aria-label="Show photo: ${p.alt}"><img src="img/${p.img}.jpg" alt=""></button>`).join('');$('dname').textContent=open.name;$('dprice').textContent=usd(open.price);
   $('dtext').textContent=open.text;$('dfacts').innerHTML=[[open.beds,'bedrooms'],[open.baths,'bathrooms'],[open.sqft.toLocaleString('en-US'),'square feet']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
   $('dhas').innerHTML=open.has.map(x=>`<li>${x}</li>`).join('');$('said').textContent='';
   monthly();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
@@ -46,6 +47,7 @@ document.addEventListener('click',e=>{
   if(s){const id=s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('larkfield-saved',JSON.stringify([...saved]))}catch{}draw();document.querySelector(`[data-save="${id}"]`)?.focus()}
   else if(o)show(o.dataset.open);
 });
+$('thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=[{img:open.img,alt:open.alt},...open.more][b.dataset.pic];$('dimg').src=`img/${p.img}.jpg`;$('dimg').alt=p.alt;$('thumbs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('view').onclick=()=>$('said').textContent='This is a design sample, so nothing was sent. On a live site the agent gets your request.';
 draw();
