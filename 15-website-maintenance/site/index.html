@@ -5,6 +5,13 @@
 <title>Ember & Rice restaurant</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Jollof rice, suya and grilled fish cooked over wood. See the menu, order for pickup or ask for a table.">
+<link rel="canonical" href="https://valueconsultent.github.io/sample-websites/15-website-maintenance/site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valueconsultent.github.io/sample-websites/15-website-maintenance/site/">
+<meta property="og:title" content="Ember &amp; Rice restaurant">
+<meta property="og:description" content="Jollof rice, suya and grilled fish cooked over wood. See the menu, order for pickup or ask for a table.">
+<meta property="og:image" content="https://valueconsultent.github.io/sample-websites/previews/15.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-phone.webp 860w, img/hero.webp 1500w" imagesizes="(max-width:760px) 100vw, 70vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +111,7 @@ $('open').textContent=day===1?'Closed today, back Tuesday at 11:30 am':'Open tod
 $('grid').innerHTML=menu.map(([n,t,p,i,g,o],k)=>`<article class="d"><div class="pic"><img src="img/${i}.webp" alt="" loading="lazy" style="object-position:${o||'50% 60%'}"><button class="add" data-add="${k}" aria-label="Add ${n} to your order">+</button></div><div class="r"><h3>${n}</h3><b>$${p}</b></div><p>${t}</p>${g?`<small>${g}</small>`:''}</article>`).join('');
 const draw=()=>{const l=menu.map((m,k)=>[m,k]).filter(([,k])=>cart[k]),n=l.reduce((a,[,k])=>a+cart[k],0),t=l.reduce((a,[m,k])=>a+cart[k]*m[2],0);
 $('lines').innerHTML=l.map(([m,k])=>`<li><img src="img/${m[3]}.webp" alt=""><div><h3>${m[0]}</h3>$${m[2]*cart[k]}</div><span class="q"><button data-less="${k}" aria-label="One less ${m[0]}">−</button><b>${cart[k]}</b><button data-more="${k}" aria-label="One more ${m[0]}">+</button></span></li>`).join('')||'<li style="display:block">Nothing here yet. Add a dish from the menu.</li>';
-$('grid').querySelectorAll('.add').forEach((b,k)=>{b.textContent=cart[k]||'+';b.classList.toggle('n',!!cart[k])});
+$('grid').querySelectorAll('.add').forEach((b,k)=>{b.textContent=cart[k]||'+';b.classList.toggle('n',!!cart[k]);b.setAttribute('aria-label',cart[k]?`${cart[k]} ${menu[k][0]} in your order. Add one more`:`+ Add ${menu[k][0]} to your order`)});
 $('total').textContent=$('bt').textContent='$'+t;$('bn').textContent=`View order, ${n} item${n===1?'':'s'}`;$('bar').hidden=!n;$('copy').disabled=!n};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-more],[data-less]');if(!b)return;const [k,v]=Object.entries(b.dataset)[0];cart[v]=Math.max(0,(cart[v]||0)+(k==='less'?-1:1));draw();if(k!=='add')($('lines').querySelector(`[data-${k}="${v}"]`)||$('x')).focus()});
 $('bar').onclick=()=>$('dlg').showModal();$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};

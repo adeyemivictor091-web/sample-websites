@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#14231e;--soft:#55665f;--line:#d9e2de;--bg:#f1f5f3;--deep:#0f3f33;--bar:#2f9270;--lime:#d9f26b;--k0:#7cc6a4;--k2:#2f9270;--k1:#0f4f3d;--k3:#b4bab7}
+:root{color-scheme:light;--ink:#14231e;--soft:#55665f;--line:#d9e2de;--bg:#f1f5f3;--deep:#0f3f33;--bar:#28805f;--lime:#d9f26b;--k0:#7cc6a4;--k2:#28805f;--k1:#0f4f3d;--k3:#b4bab7}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
