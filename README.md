@@ -37,7 +37,7 @@ The Netflix dashboard and report are our own analysis and are not affiliated wit
 
 ## Guides
 
-[`guides`](guides/) lists the digital products sold in the Value Consult store on Selar. Covers, names and contents come from the store. Prices are rounded because Selar converts them from naira; check them there before editing.
+[`guides`](guides/) lists seven digital products. Buyers order by WhatsApp or email, receive account details, pay, and get the files by email. Never put account details on the page. Prices are rounded.
 
 ## About the samples
 
