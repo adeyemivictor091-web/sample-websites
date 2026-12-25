@@ -61,6 +61,62 @@ window.BRIEF = {
    ]
   },
   {
+   "title": "Your logo and colours",
+   "note": "These set the look of the whole website.",
+   "questions": [
+    {
+     "name": "logo",
+     "short": "Logo",
+     "ask": "Do you have a logo?",
+     "need": true,
+     "one": true,
+     "pick": [
+      "Yes, use it as it is",
+      "Yes, but it needs improving",
+      "No, I need one"
+     ]
+    },
+    {
+     "name": "logofile",
+     "short": "Logo file",
+     "ask": "Attach your logo",
+     "files": ".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps,.psd,.zip",
+     "hint": "The clearest copy you have. PNG, SVG or PDF is best, but a photo is fine."
+    },
+    {
+     "name": "colours",
+     "short": "Company colours",
+     "ask": "What are your company colours?",
+     "need": true,
+     "hint": "Names or codes, such as navy blue and gold, or #0B2A5B. Write \"you decide\" if you have none."
+    },
+    {
+     "name": "mix",
+     "short": "How to combine the colours",
+     "ask": "How should the colours be combined?",
+     "one": true,
+     "pick": [
+      "One main colour, the other for small details",
+      "Equal amounts of each",
+      "Mostly white, with our colours as accents",
+      "You decide"
+     ]
+    },
+    {
+     "name": "avoid",
+     "short": "Colours or styles to avoid",
+     "ask": "Are there colours or styles we should avoid?"
+    },
+    {
+     "name": "guide",
+     "short": "Brand guide or company profile",
+     "ask": "Attach your brand guide, company profile or flyer",
+     "files": ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png",
+     "hint": "Only if you have one. It shows us your fonts, colours and wording."
+    }
+   ]
+  },
+  {
    "title": "Your customers and goals",
    "questions": [
     {
@@ -136,7 +192,14 @@ window.BRIEF = {
      "short": "Main products, sizes and prices",
      "ask": "List your main products, with sizes and prices",
      "long": true,
-     "hint": "For example: ofada rice, 5 kg bag, and its price. Ten is enough for now. You can send the full list later."
+     "hint": "For example: ofada rice, 5 kg bag, and its price. Ten is enough for now, or attach your price list below."
+    },
+    {
+     "name": "pricelist",
+     "short": "Price list",
+     "ask": "Attach your product or price list",
+     "files": ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png",
+     "hint": "Excel, PDF, Word or a clear photo."
     },
     {
      "name": "count",
@@ -300,23 +363,6 @@ window.BRIEF = {
    "title": "Look and content",
    "questions": [
     {
-     "name": "logo",
-     "short": "Logo",
-     "ask": "Do you have a logo?",
-     "one": true,
-     "pick": [
-      "Yes, and I can send it",
-      "Yes, but it needs improving",
-      "No, I need one"
-     ]
-    },
-    {
-     "name": "colours",
-     "short": "Brand colours",
-     "ask": "Which colours should we use, or avoid?",
-     "hint": "Write \"you decide\" if you have no preference."
-    },
-    {
      "name": "feel",
      "short": "How the website should feel",
      "ask": "How should the website feel?",
@@ -348,6 +394,13 @@ window.BRIEF = {
       "Some, but not enough",
       "No"
      ]
+    },
+    {
+     "name": "photofiles",
+     "short": "Photos attached",
+     "ask": "Attach your best photos",
+     "files": "image/*",
+     "hint": "Three to five is enough for the homepage."
     },
     {
      "name": "words",

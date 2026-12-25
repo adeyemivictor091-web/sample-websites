@@ -2,13 +2,18 @@
 // Answers go to the inbox below through FormSubmit, which must be confirmed once from that inbox.
 const INBOX = 'valueconsultent@gmail.com';
 const SEND_URL = 'https://formsubmit.co/ajax/' + INBOX;
+const FILES_URL = 'https://formsubmit.co/' + INBOX;    // FormSubmit takes files only from an ordinary form post
+const MAX_MB = 9.5;                                    // FormSubmit refuses more than 10 MB in one form
 const WHATSAPP = '2349012997214';
 
 const { id: ID, client: CLIENT, steps: STEPS } = window.BRIEF;
+const QUESTIONS = STEPS.flatMap(s => s.questions);
 const $ = id => document.getElementById(id);
 const form = $('form');
 const idOf = q => 'q-' + q.name;       // keeps question names apart from the page's own ids
 const KEY = 'brief-' + ID;
+const FILES_KEY = KEY + '-files';        // set while files are on their way
+const chosen = {};                       // files picked so far, by question name
 
 /* ---------- drawing the questions ---------- */
 function el(tag, props = {}, ...kids) {
@@ -25,6 +30,13 @@ function heading(q) {
 }
 function draw(q) {
   const err = el('p', { className: 'err', id: idOf(q) + '-e' });
+  if (q.files) {
+    chosen[q.name] = [];
+    const input = el('input', { type: 'file', id: idOf(q), multiple: true, accept: q.files });
+    input.setAttribute('aria-describedby', idOf(q) + '-e');
+    input.addEventListener('change', () => { chosen[q.name].push(...input.files); input.value = ''; list(q); });
+    return el('div', { className: 'q' }, el('label', { htmlFor: idOf(q) }, ...heading(q)), el('label', { className: 'pickfile' }, 'Choose files', input), el('ul', { className: 'picked', id: idOf(q) + '-list' }), err);
+  }
   if (q.pick) {
     const chips = q.pick.map(text => el('label', {}, el('input', { type: q.one ? 'radio' : 'checkbox', name: q.name, value: text }), text));
     return el('fieldset', { className: 'q' }, el('legend', {}, ...heading(q)), el('div', { className: 'chips' }, ...chips), err);
@@ -35,6 +47,17 @@ function draw(q) {
   field.setAttribute('aria-describedby', idOf(q) + '-e');
   return el('div', { className: 'q' }, el('label', { htmlFor: idOf(q) }, ...heading(q)), field, err);
 }
+const size = file => file.size < 1e5 ? Math.max(1, Math.round(file.size / 1e3)) + ' KB' : (file.size / 1e6).toFixed(1) + ' MB';
+function list(q) {
+  $(idOf(q) + '-list').replaceChildren(...chosen[q.name].map((file, i) => {
+    const remove = el('button', { type: 'button' }, 'Remove');
+    remove.setAttribute('aria-label', 'Remove ' + file.name);
+    remove.addEventListener('click', () => { chosen[q.name].splice(i, 1); list(q); });
+    return el('li', {}, el('span', {}, `${file.name} (${size(file)})`), remove);
+  }));
+  // The limit covers all files together, so every file question shows the same answer.
+  QUESTIONS.filter(x => x.files).forEach(x => mark(x, x === q || $(idOf(x) + '-e').textContent ? problem(x) : ''));
+}
 const pages = STEPS.map(step => {
   const page = el('section', { hidden: true }, el('h2', { tabIndex: -1 }, step.title));
   if (step.note) page.append(el('p', { className: 'note' }, step.note));
@@ -44,21 +67,22 @@ const pages = STEPS.map(step => {
 });
 
 /* ---------- answers, kept on the client's phone until they are sent ---------- */
-const answer = q => new FormData(form).getAll(q.name).map(v => v.trim()).filter(Boolean).join(q.pick ? ', ' : ' ');
+const allFiles = () => Object.values(chosen).flat();
+const answer = q => q.files ? chosen[q.name].map(f => f.name).join(', ') : new FormData(form).getAll(q.name).map(v => v.trim()).filter(Boolean).join(q.pick ? ', ' : ' ');
 function save() {
   const data = {};
-  STEPS.forEach(s => s.questions.forEach(q => { data[q.name] = new FormData(form).getAll(q.name); }));
+  QUESTIONS.filter(q => !q.files).forEach(q => { data[q.name] = new FormData(form).getAll(q.name); });
   try { localStorage.setItem(KEY, JSON.stringify({ at, data })); $('saved').hidden = false; } catch { /* private browsing: nothing is kept */ }
 }
 function restore() {
   let kept;
   try { kept = JSON.parse(localStorage.getItem(KEY)); } catch { return 0; }
   if (!kept || !kept.data) return 0;
-  STEPS.forEach(s => s.questions.forEach(q => {
+  QUESTIONS.filter(q => !q.files).forEach(q => {
     const values = kept.data[q.name] || [];
     if (q.pick) form.querySelectorAll(`[name="${q.name}"]`).forEach(box => { box.checked = values.includes(box.value); });
     else $(idOf(q)).value = values[0] || '';
-  }));
+  });
   return Math.min(Math.max(0, kept.at | 0), STEPS.length - 1);
 }
 
@@ -76,6 +100,10 @@ function show(n, move = true) {
   if (move) { const h = pages[n].querySelector('h2'); h.focus({ preventScroll: true }); h.scrollIntoView(); }
 }
 function problem(q) {
+  if (q.files) {
+    const mb = allFiles().reduce((sum, f) => sum + f.size, 0) / 1e6;
+    return chosen[q.name].length && mb > MAX_MB ? `Your files add up to ${mb.toFixed(1)} MB, and the limit is ${MAX_MB} MB. Please remove some and send them on WhatsApp instead.` : '';
+  }
   const value = answer(q);
   if (q.need && !value) return q.pick ? 'Please choose at least one.' : 'Please fill this in.';
   if (q.type === 'email' && value && !/^\S+@\S+\.\S+$/.test(value)) return 'Please check this email address.';
@@ -87,7 +115,7 @@ function mark(q, text) {
 }
 function check(n) {
   const wrong = STEPS[n].questions.filter(q => { const text = problem(q); mark(q, text); return text; });
-  if (wrong.length) form.querySelector(`[name="${wrong[0].name}"]`).focus();
+  if (wrong.length) (wrong[0].pick ? form.querySelector(`[name="${wrong[0].name}"]`) : $(idOf(wrong[0]))).focus();
   return !wrong.length;
 }
 
@@ -97,7 +125,8 @@ const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toU
 async function send() {
   const business = answer({ name: 'business' });
   const mail = { _subject: `Website brief: ${business} (${CLIENT})`, _template: 'box', _replyto: answer({ name: 'email' }) };
-  STEPS.forEach(s => s.questions.forEach(q => { mail[q.short] = answer(q) || SKIPPED; }));
+  QUESTIONS.forEach(q => { mail[q.short] = answer(q) || SKIPPED; });
+  if (allFiles().length) mail['Files'] = 'The attached files come in a second email.';
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
   try {
     const r = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail), signal: stop.signal });
@@ -105,20 +134,36 @@ async function send() {
     return r.ok && String(said.success) === 'true';
   } catch { return false; } finally { clearTimeout(timer); }
 }
-function finish(sent) {
+function sendFiles() {
+  const business = answer({ name: 'business' }), email = answer({ name: 'email' });
+  const post = el('form', { method: 'POST', action: FILES_URL, enctype: 'multipart/form-data', hidden: true });
+  const say = { _subject: `Files for website brief: ${business} (${CLIENT})`, _template: 'box', _captcha: 'false', _replyto: email, _next: location.origin + location.pathname + '?sent', 'Business name': business, Email: email };
+  for (const [name, value] of Object.entries(say)) post.append(el('input', { type: 'hidden', name, value }));
+  QUESTIONS.filter(q => q.files).forEach(q => chosen[q.name].forEach((file, i) => {
+    const input = el('input', { type: 'file', name: `${q.name}-${i + 1}` }), one = new DataTransfer();
+    one.items.add(file);
+    input.files = one.files;
+    post.append(input);
+  }));
+  try { sessionStorage.setItem(FILES_KEY, '1'); } catch { /* then a failed upload cannot be noticed */ }
+  document.body.append(post);
+  post.submit();                           // leaves this page; FormSubmit returns to ?sent
+}
+function end(id) {
   form.hidden = $('bar').hidden = true;
-  const box = $(sent ? 'done' : 'failed');
-  box.hidden = false;
-  if (sent) { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } }
-  else {
-    const text = asText(), link = encodeURIComponent(text);
-    $('copyText').value = text;
-    // Very long links are cut off by some phones, so long briefs are pasted instead.
-    $('viaWhatsapp').href = `https://wa.me/${WHATSAPP}?text=` + (link.length < 6000 ? link : encodeURIComponent(`Website brief: ${CLIENT}. My answers are pasted below.`));
-    $('long').hidden = link.length < 6000;
-  }
-  box.querySelector('h2').focus({ preventScroll: true });
+  $(id).hidden = false;
+  $(id).querySelector('h2').focus({ preventScroll: true });
   scrollTo(0, 0);
+}
+function finish(sent) {
+  if (sent) { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } end('done'); return; }
+  const text = asText(), link = encodeURIComponent(text);
+  $('copyText').value = text;
+  // Very long links are cut off by some phones, so long briefs are pasted instead.
+  $('viaWhatsapp').href = `https://wa.me/${WHATSAPP}?text=` + (link.length < 6000 ? link : encodeURIComponent(`Website brief: ${CLIENT}. My answers are pasted below.`));
+  $('long').hidden = link.length < 6000;
+  $('attach').hidden = !allFiles().length;
+  end('failed');
 }
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -131,6 +176,12 @@ form.addEventListener('submit', async e => {
   $('next').disabled = $('back').disabled = true;
   $('next').textContent = 'Sending…';
   const sent = await send();
+  if (sent && allFiles().length) {
+    try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ }
+    $('next').textContent = 'Sending your files…';
+    try { sendFiles(); } catch { end('files'); }
+    return;
+  }
   $('next').disabled = $('back').disabled = false;
   finish(sent);
 });
@@ -145,4 +196,14 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('copyText').value); } catch { $('copyText').select(); document.execCommand('copy'); }
   $('copy').textContent = 'Copied';
 });
-show(restore(), false);
+
+/* ---------- opening the page ---------- */
+function arrive() {
+  let waiting = false;
+  try { waiting = !!sessionStorage.getItem(FILES_KEY); sessionStorage.removeItem(FILES_KEY); } catch { /* nothing was kept */ }
+  if (new URLSearchParams(location.search).has('sent')) { history.replaceState(null, '', location.pathname); end('done'); return true; }
+  if (waiting) { end('files'); return true; }   // came back before FormSubmit confirmed the files
+  return false;
+}
+if (!arrive()) show(restore(), false);
+window.addEventListener('pageshow', e => { if (e.persisted) arrive(); });
