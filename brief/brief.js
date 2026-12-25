@@ -1,9 +1,9 @@
 // Shared by every client brief. Each client's page sets window.BRIEF (see README.md in this folder).
-// Answers and files go to SCRIPT_URL, a Google Apps Script that emails them to INBOX (see google-apps-script/Code.gs).
-// Paste the script's web app address here. While it is empty, clients are asked to use WhatsApp or email.
-const SCRIPT_URL = '';
+// Answers go to the inbox below through FormSubmit, which must be confirmed once from that inbox.
 const INBOX = 'valueconsultent@gmail.com';
-const MAX_MB = 9.5;                      // all files together, so that phones can upload them
+const SEND_URL = 'https://formsubmit.co/ajax/' + INBOX;
+const FILES_URL = 'https://formsubmit.co/' + INBOX;    // FormSubmit takes files only from an ordinary form post
+const MAX_MB = 9.5;                                    // FormSubmit refuses more than 10 MB in one form
 const WHATSAPP = '2349012997214';
 
 const { id: ID, client: CLIENT, steps: STEPS } = window.BRIEF;
@@ -12,6 +12,7 @@ const $ = id => document.getElementById(id);
 const form = $('form');
 const idOf = q => 'q-' + q.name;       // keeps question names apart from the page's own ids
 const KEY = 'brief-' + ID;
+const FILES_KEY = KEY + '-files';        // set while files are on their way
 const chosen = {};                       // files picked so far, by question name
 
 /* ---------- drawing the questions ---------- */
@@ -122,28 +123,34 @@ function check(n) {
 const SKIPPED = 'Not answered';
 const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toUpperCase() + '\n' + s.questions.map(q => `${q.short}: ${answer(q) || SKIPPED}`).join('\n')).join('\n\n');
 let reason = '';                           // why the last try failed, shown so it can be fixed
-const base64 = file => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onload = () => resolve(reader.result.split(',')[1] || '');
-  reader.onerror = () => reject(new Error('A file could not be read. Please attach it again.'));
-  reader.readAsDataURL(file);
-});
-/** True only when the script says the email has gone out. */
 async function send() {
-  if (!SCRIPT_URL) { reason = 'Sending is not set up yet.'; return false; }
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 120000);
+  const business = answer({ name: 'business' });
+  const mail = { _subject: `Website brief: ${business} (${CLIENT})`, _template: 'box', _replyto: answer({ name: 'email' }) };
+  QUESTIONS.forEach(q => { mail[q.short] = answer(q) || SKIPPED; });
+  if (allFiles().length) mail['Files'] = 'The attached files come in a second email.';
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
   try {
-    const files = await Promise.all(allFiles().map(async f => ({ name: f.name, type: f.type, data: await base64(f) })));
-    const brief = { subject: `Website brief: ${answer({ name: 'business' })} (${CLIENT})`, replyTo: answer({ name: 'email' }), answers: QUESTIONS.map(q => [q.short, answer(q) || SKIPPED]), files };
-    // Google scripts accept plain text from other websites, but not a JSON content type.
-    const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(brief), signal: stop.signal });
+    const r = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail), signal: stop.signal });
     const said = await r.json();
-    if (said.success === true) return true;
-    reason = said.message || 'The script did not send the email.';
-  } catch (e) {
-    reason = e.name === 'AbortError' ? 'Sending took too long.' : e instanceof TypeError || e instanceof SyntaxError ? 'The form could not reach our inbox.' : e.message;
-  } finally { clearTimeout(timer); }
+    if (r.ok && String(said.success) === 'true') return true;
+    reason = said.message || `FormSubmit answered with error ${r.status}.`;
+  } catch (e) { reason = e.name === 'AbortError' ? 'FormSubmit took too long to answer.' : 'This device could not reach FormSubmit.'; } finally { clearTimeout(timer); }
   return false;
+}
+function sendFiles() {
+  const business = answer({ name: 'business' }), email = answer({ name: 'email' });
+  const post = el('form', { method: 'POST', action: FILES_URL, enctype: 'multipart/form-data', hidden: true });
+  const say = { _subject: `Files for website brief: ${business} (${CLIENT})`, _template: 'box', _captcha: 'false', _replyto: email, _next: location.origin + location.pathname + '?sent', 'Business name': business, Email: email };
+  for (const [name, value] of Object.entries(say)) post.append(el('input', { type: 'hidden', name, value }));
+  QUESTIONS.filter(q => q.files).forEach(q => chosen[q.name].forEach((file, i) => {
+    const input = el('input', { type: 'file', name: `${q.name}-${i + 1}` }), one = new DataTransfer();
+    one.items.add(file);
+    input.files = one.files;
+    post.append(input);
+  }));
+  try { sessionStorage.setItem(FILES_KEY, '1'); } catch { /* then a failed upload cannot be noticed */ }
+  document.body.append(post);
+  post.submit();                           // leaves this page; FormSubmit returns to ?sent
 }
 function end(id) {
   form.hidden = $('bar').hidden = true;
@@ -172,8 +179,14 @@ form.addEventListener('submit', async e => {
   if (bad >= 0) { show(bad); check(bad); return; }
   if ($('website2').value) return;         // only automated spam fills the hidden box
   $('next').disabled = $('back').disabled = true;
-  $('next').textContent = allFiles().length ? 'Sending your files…' : 'Sending…';
+  $('next').textContent = 'Sending…';
   const sent = await send();
+  if (sent && allFiles().length) {
+    try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ }
+    $('next').textContent = 'Sending your files…';
+    try { sendFiles(); } catch { end('files'); }
+    return;
+  }
   $('next').disabled = $('back').disabled = false;
   finish(sent);
 });
@@ -190,6 +203,13 @@ $('copy').addEventListener('click', async () => {
 });
 
 /* ---------- opening the page ---------- */
+function arrive() {
+  let waiting = false;
+  try { waiting = !!sessionStorage.getItem(FILES_KEY); sessionStorage.removeItem(FILES_KEY); } catch { /* nothing was kept */ }
+  if (new URLSearchParams(location.search).has('sent')) { history.replaceState(null, '', location.pathname); end('done'); return true; }
+  if (waiting) { end('files'); return true; }   // came back before FormSubmit confirmed the files
+  return false;
+}
 // Adding ?test to the address fills in the form, so the owner can check sending with one press.
 function fillTest() {
   QUESTIONS.filter(q => q.need).forEach(q => {
@@ -198,4 +218,5 @@ function fillTest() {
   });
   show(STEPS.length - 1, false);
 }
-new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
+if (!arrive()) new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
+window.addEventListener('pageshow', e => { if (e.persisted) arrive(); });
