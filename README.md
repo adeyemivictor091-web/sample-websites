@@ -45,8 +45,12 @@ The businesses are made up, and their forms do not send anything. All photograph
 
 ## Changing the name or contact details
 
-They appear only in `index.html` in the main folder. Search it for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
+They appear in `index.html`, `guides/index.html`, `404.html` and the three pages in `work/`. Search for `Value Consultant`, `2349012997214`, `+234` and `valueconsultent`. The Shopify and WordPress theme files also carry the business name as their author.
 
 ## Publishing
 
-The live site is published from the `gh-pages` branch.
+The live site is published from the `gh-pages` branch. When a page is added or removed, update `sitemap.xml`.
+
+## Shared design
+
+The front page, `guides`, `work` and `404.html` share `site/site.css` and `site/site.js`. `work/` holds the project pages for the three featured samples, styled by `site/project.css`. The Familjen Grotesk font is served from `site/fonts` under the SIL Open Font License. When the front page changes, retake `previews/share.jpg` (1200 by 630), the picture shown when the link is shared.
