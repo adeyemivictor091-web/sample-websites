@@ -35,6 +35,10 @@ One working example for each of 17 roles. See them all at **https://valueconsult
 
 The Netflix dashboard and report are our own analysis and are not affiliated with Netflix. The internship projects were done during a data analysis internship with Codveda Technologies. The sales report and the Power BI report use [Online Retail](https://doi.org/10.24432/C5BW33) by Daqing Chen, UCI Machine Learning Repository, CC BY 4.0, cleaned and summarised. The bakery in the form is made up.
 
+## Guides
+
+[`guides`](guides/) lists the digital products sold in the Value Consult store on Selar. Covers, names and contents come from the store. Prices are rounded because Selar converts them from naira; check them there before editing.
+
 ## About the samples
 
 The businesses are made up, and their forms do not send anything. All photographs are real, free for commercial use, and listed in the `PHOTO-CREDITS.md` file in each folder.
