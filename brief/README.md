@@ -13,10 +13,12 @@ Each question has a `name`, an `ask` (what the client reads) and a `short` (its 
 
 ## Where answers go
 
-Answers are emailed to the inbox set at the top of `brief.js` through [FormSubmit](https://formsubmit.co). The first time a form is sent, FormSubmit emails that inbox a link to confirm. Until it is pressed, clients see the "couldn't confirm" screen, which lets them send the same answers on WhatsApp.
+Answers and attached files are emailed to valueconsultent@gmail.com in one message by a Google Apps Script that runs in that same account. The setup steps are at the top of [`google-apps-script/Code.gs`](google-apps-script/Code.gs). Put its web app address in `SCRIPT_URL` at the top of `brief.js`.
+
+The client sees "Thank you" only after the script reports that the email has gone out. Otherwise the page keeps the answers and offers WhatsApp or email.
 
 To check sending, open a form with `?test` at the end of its address and press Send my answers. If it fails, the screen shows the reason.
 
-Answers go first, in one email. Attached files follow in a second email, because FormSubmit only takes files from an ordinary form post. All files together must stay under 10 MB. If the client comes back before the files are confirmed, the page asks for them on WhatsApp.
+All files together must stay under 9.5 MB.
 
 Answers are never stored in this repository. The pages ask search engines not to list them, but anyone with the link can open them.
