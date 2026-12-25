@@ -15,6 +15,8 @@ Each question has a `name`, an `ask` (what the client reads) and a `short` (its 
 
 Answers are emailed to the inbox set at the top of `brief.js` through [FormSubmit](https://formsubmit.co). The first time a form is sent, FormSubmit emails that inbox a link to confirm. Until it is pressed, clients see the "couldn't confirm" screen, which lets them send the same answers on WhatsApp.
 
+To check sending, open a form with `?test` at the end of its address and press Send my answers. If it fails, the screen shows the reason.
+
 Answers go first, in one email. Attached files follow in a second email, because FormSubmit only takes files from an ordinary form post. All files together must stay under 10 MB. If the client comes back before the files are confirmed, the page asks for them on WhatsApp.
 
 Answers are never stored in this repository. The pages ask search engines not to list them, but anyone with the link can open them.

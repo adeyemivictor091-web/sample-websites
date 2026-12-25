@@ -122,6 +122,7 @@ function check(n) {
 /* ---------- sending ---------- */
 const SKIPPED = 'Not answered';
 const asText = () => `Website brief: ${CLIENT}\n\n` + STEPS.map(s => s.title.toUpperCase() + '\n' + s.questions.map(q => `${q.short}: ${answer(q) || SKIPPED}`).join('\n')).join('\n\n');
+let reason = '';                           // why the last try failed, shown so it can be fixed
 async function send() {
   const business = answer({ name: 'business' });
   const mail = { _subject: `Website brief: ${business} (${CLIENT})`, _template: 'box', _replyto: answer({ name: 'email' }) };
@@ -131,8 +132,10 @@ async function send() {
   try {
     const r = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail), signal: stop.signal });
     const said = await r.json();
-    return r.ok && String(said.success) === 'true';
-  } catch { return false; } finally { clearTimeout(timer); }
+    if (r.ok && String(said.success) === 'true') return true;
+    reason = said.message || `FormSubmit answered with error ${r.status}.`;
+  } catch (e) { reason = e.name === 'AbortError' ? 'FormSubmit took too long to answer.' : 'This device could not reach FormSubmit.'; } finally { clearTimeout(timer); }
+  return false;
 }
 function sendFiles() {
   const business = answer({ name: 'business' }), email = answer({ name: 'email' });
@@ -162,6 +165,8 @@ function finish(sent) {
   // Very long links are cut off by some phones, so long briefs are pasted instead.
   $('viaWhatsapp').href = `https://wa.me/${WHATSAPP}?text=` + (link.length < 6000 ? link : encodeURIComponent(`Website brief: ${CLIENT}. My answers are pasted below.`));
   $('long').hidden = link.length < 6000;
+  $('viaEmail').href = `mailto:${INBOX}?subject=${encodeURIComponent('Website brief: ' + answer({ name: 'business' }))}&body=` + (link.length < 6000 ? link : encodeURIComponent('My answers are pasted below.'));
+  $('reason').textContent = 'Reason: ' + reason;
   $('attach').hidden = !allFiles().length;
   end('failed');
 }
@@ -205,5 +210,13 @@ function arrive() {
   if (waiting) { end('files'); return true; }   // came back before FormSubmit confirmed the files
   return false;
 }
-if (!arrive()) show(restore(), false);
+// Adding ?test to the address fills in the form, so the owner can check sending with one press.
+function fillTest() {
+  QUESTIONS.filter(q => q.need).forEach(q => {
+    if (q.pick) form.querySelector(`[name="${q.name}"]`).checked = true;
+    else $(idOf(q)).value = q.type === 'email' ? INBOX : 'TEST, please ignore';
+  });
+  show(STEPS.length - 1, false);
+}
+if (!arrive()) new URLSearchParams(location.search).has('test') ? fillTest() : show(restore(), false);
 window.addEventListener('pageshow', e => { if (e.persisted) arrive(); });
